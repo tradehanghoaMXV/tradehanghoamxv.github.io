@@ -44,9 +44,9 @@ function draw(){
 function tick(){
  const now=Date.now(),ts=new Date(state.updatedAt);
  const stale=now-ts>6*3600000;
- const status=(stale?'Lịch có thể đã cũ':failed?'Đang dùng lịch đã lưu':state.missing.length?'Thiếu một số nguồn':'Cập nhật')+' · '+hour.format(ts)+' '+date.format(ts);
- if($('status').textContent!==status)$('status').textContent=status;
- $('status').classList.toggle('warn',!!(stale||failed||state.missing.length));
+ const warning=stale?'Lịch có thể đã cũ':failed?'Đang dùng lịch đã lưu':state.missing.length?'Thiếu một số nguồn':'';
+ if($('title').title!==warning)$('title').title=warning;
+ if($('next').dataset.warning!==warning)$('next').dataset.warning=warning;
  if(!events.length)return;
  const seconds=Math.ceil((Date.parse(events[0].at)-now)/1000);
  if(seconds<=0){page=0;draw();return}

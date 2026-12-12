@@ -6,7 +6,7 @@
 <link rel="preload" as="image" href="galaxy.webp" fetchpriority="high">
 <title>Vũ Trụ Trading</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050916;color:#fff;font:15px "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}header,nav,.next,.row,.video,aside{display:flex;align-items:center}header{position:fixed;z-index:5;top:0;width:100%;padding:3.6vh 5vw;justify-content:center;background:linear-gradient(#03081899,transparent)}
+*{box-sizing:border-box}body{margin:0;background:#050916;color:#fff;font:15px "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}header,nav,.next,.video,aside{display:flex;align-items:center}header{position:fixed;z-index:5;top:0;width:100%;padding:3.6vh 5vw;justify-content:center;background:linear-gradient(#03081899,transparent)}
 nav{gap:3vw}nav a{color:#c3c8d9;font-size:14px;position:relative}nav a:hover,nav a.on,.next:hover,.video:hover,.more:hover{color:#ffe0af}nav a.on:after{content:"";position:absolute;bottom:-10px;left:30%;width:40%;height:1px;background:currentColor}
 main,section,.sky,canvas,.sky:after{position:absolute;inset:0}main{overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}section{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:grid;place-items:center;isolation:isolate}
 .sky{z-index:-1;overflow:hidden}.sky:after{content:"";background:linear-gradient(#02051333,transparent 66%,#02061699 91%,#050916),radial-gradient(ellipse 48% 23% at 50% 32%,#02091d77,transparent)}
@@ -17,9 +17,9 @@ h1,h2{font:normal clamp(64px,8.6vw,180px)/1.15 "Times New Roman",serif;letter-sp
 .mouse{width:22px;height:34px;border:1.5px solid;border-radius:15px;display:grid;justify-items:center;padding-top:6px}.mouse:before{content:"";background:currentColor;width:2px;height:7px;animation:drop 1.8s infinite}@keyframes drop{to{transform:translateY(10px);opacity:0}}
 aside{position:fixed;right:3.3vw;top:50%;transform:translateY(-50%);flex-direction:column;z-index:4}aside a{width:32px;height:34px;display:grid;place-items:center}aside a:before{content:"";width:5px;height:5px;border-radius:100%;background:#fff9}aside .on:before{background:#ffe2bb;outline:1px solid #ffe2bb;outline-offset:6px}
 
-#gia,#video{background:radial-gradient(ellipse at 20% 45%,#152342,transparent 65%),#050916}#video{background:linear-gradient(95deg,#040818 25%,#090c21ba),url(galaxy.webp) center/cover}
-article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}h2{font-size:clamp(36px,5vw,86px);margin:0 0 3vh}.row,.video{border-top:1px solid #ffffff30;min-height:8vh;padding:10px 0;gap:10px;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;font-size:clamp(15px,1.4vw,24px)}.row small,footer{color:#b8bfd3;font-size:13px}.row strong,.row span{text-align:right}.row svg{width:100%;max-height:38px}.video{justify-content:space-between;font-size:clamp(16px,1.65vw,28px);padding:3vh 0}.video span{color:#ffdfb1;font-size:24px}.more{display:inline-block;margin-top:3vh;border-bottom:1px solid #ffffff66;padding:6px 0}footer{margin-top:2vh}
-@media(max-width:700px){nav a{font-size:12px}nav a:first-child{display:none}nav{gap:18px}h1{font-size:16vw}em{display:block}.hero{top:33%}aside{right:0}.next{font-size:9px;letter-spacing:2px}.sky img{object-position:69% center}article{width:84%}.row{grid-template-columns:1.5fr 1fr .95fr;gap:5px;font-size:14px}.row svg{display:none}.row small{grid-row:2;grid-column:2;text-align:right;font-size:11px}.row span{grid-column:3;grid-row:1}.video{padding:2vh 0}}
+#forex,#video{background:radial-gradient(ellipse at 20% 45%,#152342,transparent 65%),#050916}#video{background:linear-gradient(95deg,#040818 25%,#090c21ba),url(galaxy.webp) center/cover}
+article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}h2{font-size:clamp(36px,5vw,86px);margin:0 0 3vh}.video{border-top:1px solid #ffffff30;min-height:8vh;padding:10px 0;gap:10px;font-variant-numeric:tabular-nums}.video{justify-content:space-between;font-size:clamp(16px,1.65vw,28px);padding:3vh 0}.video span{color:#ffdfb1;font-size:24px}.more{display:inline-block;margin-top:3vh;border-bottom:1px solid #ffffff66;padding:6px 0}
+@media(max-width:700px){nav a{font-size:12px}nav a:first-child{display:none}nav{gap:18px}h1{font-size:16vw}em{display:block}.hero{top:33%}aside{right:0}.next{font-size:9px;letter-spacing:2px}.sky img{object-position:69% center}article{width:84%}.video{padding:2vh 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 @font-face{font-family:"Saira Stencil One";src:url("font-preview/sairastencilone-heavy.ttf") format("truetype");font-display:swap}
@@ -29,30 +29,30 @@ article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}
 .hero{top:27%}h1,h2{font-family:Space,"Segoe UI",sans-serif;font-weight:550;letter-spacing:-.055em}h1{font-family:"Saira Stencil One",sans-serif;text-transform:uppercase;letter-spacing:normal;font-weight:400;font-size:min(8.1vw,13vh);line-height:1.23}em{font-style:normal;font-weight:400;color:#ffdda6}
 .star{margin-bottom:1.4vh}
 @media(max-width:700px){nav a:first-child{display:block}h1{font-size:min(15vw,9vh);line-height:1.16}.sky{background-position:69% center}.hero{top:26%}.star{font-size:16px}}
-</style><link rel="stylesheet" href="flight.css?v=5"><link rel="stylesheet" href="forex.css?v=1">
-<header><nav><a href="#home">Trang chủ</a><a href="#gia">Tin Forex</a><a href="#video">Góc nhìn</a></nav></header>
+</style><link rel="stylesheet" href="flight.css?v=6"><link rel="stylesheet" href="forex.css?v=2">
+<header><nav><a href="#home">Trang chủ</a><a href="#forex">Tin Forex</a><a href="#video">Góc nhìn</a></nav></header>
 <div class="sky"><canvas></canvas></div><canvas id="space" aria-hidden="true"></canvas>
 <main>
 <section id="home">
 <div class="hero"><div class="star" aria-hidden="true">✦</div><h1>Vũ Trụ <em>Trading</em></h1></div>
-<a class="next" href="#gia"><i class="mouse"></i>Cuộn để khám phá</a></section>
-<section id="gia"><article class="forex" aria-labelledby="fx-title">
-<div class="fx-top"><h2 id="fx-title">Tin Forex</h2><span>Vàng &amp; cổ phiếu Mỹ</span></div>
+<a class="next" href="#forex"><i class="mouse"></i>Cuộn để khám phá</a></section>
+<section id="forex"><article class="forex" aria-labelledby="fx-title">
+<div class="fx-top"><h2 id="fx-title">Tin Forex</h2></div>
 <div class="fx-tools"><div id="fx-next"></div><button id="fx-calendar" type="button" title="Tải lịch các tin sắp tới (.ics)">＋ Lưu lịch</button></div>
-<div class="fx-head fx-grid"><span>Giờ Việt Nam</span><span>Sự kiện Mỹ</span><span>Dự báo</span><span>Kỳ trước</span></div>
+<div class="fx-head fx-grid"><span>Thời gian</span><span>Sự kiện Mỹ</span><span>Dự báo</span><span>Kỳ trước</span></div>
 <div id="fx-events" aria-live="polite"></div>
-<div class="fx-pager"><div id="fx-status"></div><div id="fx-nav"><button type="button" id="fx-prev" aria-label="Xem các tin gần hơn">←</button><span id="fx-count"></span><button type="button" id="fx-more" aria-label="Xem thêm tin sắp tới">→</button></div></div>
-<footer class="fx-note">Giờ Việt Nam (UTC+7) · Dấu — nghĩa là chưa có số liệu.<br>Lịch và kỳ trước từ Fed, FRED, BEA. Dự báo và lịch tuần từ Forex Factory.</footer>
+<div class="fx-pager"><div id="fx-nav"><button type="button" id="fx-prev" aria-label="Xem các tin gần hơn">←</button><span id="fx-count"></span><button type="button" id="fx-more" aria-label="Xem thêm tin sắp tới">→</button></div></div>
+
 </article></section>
 <section id="video"><article><h2>Góc nhìn liên thị trường</h2><div id="clips"></div><a class="more" href="#home">Về đầu trang ↑</a></article></section>
 </main>
-<aside><a href="#home" aria-label="Trang chủ"></a><a href="#gia" aria-label="Tin Forex"></a><a href="#video" aria-label="Góc nhìn"></a></aside>
+<aside><a href="#home" aria-label="Trang chủ"></a><a href="#forex" aria-label="Tin Forex"></a><a href="#video" aria-label="Góc nhìn"></a></aside>
 <script defer src="three.min.js"></script><script>window.galaxySource="galaxy.webp";</script><script defer src="milkyway.js?v=11"></script><script>
 const $=s=>document.querySelector(s),main=$('main'),pages=[...document.querySelectorAll('section')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const initialCalendar={"updatedAt":"2026-12-12T04:15:20Z","missing":[],"events":[{"id":"ppi","at":"2026-12-15T13:30:00Z","title":"Giá sản xuất PPI · theo tháng","group":"Lạm phát","source":"46","url":"https://fred.stlouisfed.org/release?rid=46","forecast":"","previous":"0.3%","tentative":false,"period":"11/2026","resultUrl":"https://fred.stlouisfed.org/series/PPIFIS"},{"id":"sales","at":"2026-12-16T13:30:00Z","title":"Doanh số bán lẻ · theo tháng","group":"Tiêu dùng","source":"9","url":"https://fred.stlouisfed.org/release?rid=9","forecast":"","previous":"0.2%","tentative":false,"period":"11/2026","resultUrl":"https://fred.stlouisfed.org/series/RSAFS"},{"id":"claims","at":"2026-12-17T13:30:00Z","title":"Đơn xin trợ cấp thất nghiệp lần đầu","group":"Việc làm","source":"180","url":"https://fred.stlouisfed.org/release?rid=180","forecast":"","previous":"193K","tentative":false,"period":"12/12/2026","resultUrl":"https://fred.stlouisfed.org/series/ICSA"},{"id":"pce","at":"2026-12-23T13:30:00Z","title":"Giá PCE · theo tháng","group":"Lạm phát","source":"bea","url":"https://www.bea.gov/news/schedule","forecast":"","previous":"0.3%","tentative":false,"period":"11/2026","resultUrl":"https://fred.stlouisfed.org/series/PCEPI"},{"id":"corepce","at":"2026-12-23T13:30:00Z","title":"PCE lõi · theo tháng","group":"Lạm phát","source":"bea","url":"https://www.bea.gov/news/schedule","forecast":"","previous":"0.3%","tentative":false,"period":"11/2026","resultUrl":"https://fred.stlouisfed.org/series/PCEPILFE"},{"id":"gdp","at":"2026-12-23T13:30:00Z","title":"GDP thực · quý, quy đổi năm","group":"Tăng trưởng","source":"bea","url":"https://www.bea.gov/news/schedule","forecast":"","previous":"","tentative":false},{"id":"claims","at":"2026-12-24T13:30:00Z","title":"Đơn xin trợ cấp thất nghiệp lần đầu","group":"Việc làm","source":"180","url":"https://fred.stlouisfed.org/release?rid=180","forecast":"","previous":"","tentative":false,"period":"19/12/2026"},{"id":"claims","at":"2026-12-31T13:30:00Z","title":"Đơn xin trợ cấp thất nghiệp lần đầu","group":"Việc làm","source":"180","url":"https://fred.stlouisfed.org/release?rid=180","forecast":"","previous":"","tentative":false,"period":"26/12/2026"}]};
 for(const [title,url] of [["Si\u00eau IPO Anthropic h\u00fat ti\u1ec1n \u2014 BTC th\u1ee7ng n\u1ec1n $64K (H1)", "https://www.tiktok.com/@wayturtles/video/7709768257372261652"], ["ETF Ph\u1ed1 Wall x\u1ea3 $240M \u00b7 MSTR -3.55% \u2014 N\u1ec1n $64K \u0111\u00e3 g\u00e3y", "https://www.tiktok.com/@wayturtles/video/7709728229594058005"], ["C\u1eadp nh\u1eadt V\u00e0ng (GC=F) ng\u00e0y 17/11 \u00b7 Khung H1", "https://www.tiktok.com/@wayturtles/video/7708966808048454964"]]){
 const a=document.createElement('a');a.className='video';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title;const icon=document.createElement('span');icon.textContent='↗';a.append(icon);$('#clips').append(a)
 }
-</script><script defer src="flight.js?v=7"></script><script defer src="forex.js?v=1"></script></html>
+</script><script defer src="flight.js?v=7"></script><script defer src="forex.js?v=2"></script></html>
 
 

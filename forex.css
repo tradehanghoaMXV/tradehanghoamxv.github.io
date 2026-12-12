@@ -1,8 +1,8 @@
-#gia .forex{width:min(80vw,1320px);max-height:78dvh;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+#forex .forex{width:min(80vw,1320px);max-height:78dvh;scrollbar-width:thin;font-variant-numeric:tabular-nums}
 .forex:before{display:none}
 .fx-top,.fx-tools,.fx-pager,#fx-nav,#fx-next{display:flex;align-items:center;gap:16px}
 .fx-top h2{font-size:clamp(38px,4.7vw,74px);margin:0}
-.fx-top span{color:#d3d9eb;border-left:1px solid #ffffff47;padding-left:16px;font-size:clamp(13px,1.24vw,19px)}
+
 .fx-tools,.fx-pager{justify-content:space-between}
 .fx-tools{margin:2vh 0;color:#ffda9f;max-width:86%}
 #fx-next{gap:10px;flex-wrap:wrap;font-size:clamp(13px,1.14vw,18px)}
@@ -27,21 +27,25 @@
 #fx-nav{gap:10px;white-space:nowrap}
 #fx-nav[hidden]{display:none}
 #fx-nav button{font-size:17px;line-height:1;padding:5px 9px}
-#fx-status.warn{color:#ffcc90}
-.fx-note{margin-top:1.1vh;color:#9ba9c5;line-height:1.45;font-size:12px}
+
+
 @media(max-width:920px){
- #gia{padding:14dvh 7vw 0}
- #gia .forex{width:100%;max-height:80dvh}
- .fx-top{display:block}.fx-top span{padding:0;border:none;font-size:13px}
+ #forex{padding:14dvh 7vw 0}
+ #forex .forex{width:100%;max-height:80dvh}
+ .fx-top{display:block}
  .fx-tools{max-width:none;margin:1.6vh 0;gap:5px}
  #fx-next{gap:4px 7px;font-size:12px}#fx-next time{width:100%;padding-left:14px}
  .fx-grid{grid-template-columns:19% 45% 17% 19%}
  .fx-event,.fx-head{padding:8px 5px}.fx-event{font-size:13px;min-height:68px}
  .fx-event small{font-size:10px}.fx-event a{font-size:12px}
  .fx-head{font-size:11px}.fx-event a:after{display:none}
- .fx-note,.fx-pager{font-size:11px}
+
  #fx-calendar{font-size:12px;padding:6px 8px}
  #fx-nav{gap:5px}
 }
-@media(max-width:480px){.fx-grid{grid-template-columns:17% 46% 18% 19%}.fx-head{font-size:10px}.fx-event{font-size:12px}.fx-event small{line-height:1.2}.fx-event a{padding-right:3px;display:block}#fx-status{max-width:55%}}
-@media(max-width:480px){.fx-head>span:first-child{font-size:0}.fx-head>span:first-child:after{content:"Giờ VN";font-size:10px}}
+@media(max-width:480px){.fx-grid{grid-template-columns:17% 46% 18% 19%}.fx-head{font-size:10px}.fx-event{font-size:12px}.fx-event small{line-height:1.2}.fx-event a{padding-right:3px;display:block}}
+@media(max-width:480px){.fx-head>span:first-child{font-size:0}.fx-head>span:first-child:after{content:"Giờ";font-size:10px}}
+
+.fx-pager{justify-content:flex-end}
+#fx-next:not([data-warning=""])[data-warning]:after{content:attr(data-warning);font-size:11px;color:#ffc883}
+@media(max-width:920px){.fx-event{min-height:clamp(66px,9dvh,84px)}}
