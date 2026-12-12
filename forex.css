@@ -65,18 +65,18 @@
 .fx-impact:is(.Medium,.Low):before{background:currentColor}
 .fx-impact.High{color:#ff797f;font-weight:700}
 .fx-event:has(.High){background:linear-gradient(90deg,#fa384315,transparent);box-shadow:inset 2px 0 #ff5966}
-.fx-duel{display:inline-flex;position:relative;align-items:center;font-size:clamp(27px,min(3vw,5vh),45px);mix-blend-mode:screen}
-.fx-duel i{width:1em;height:1em;background:center/contain no-repeat;mix-blend-mode:screen;animation:fx-strike 2.8s ease-in-out infinite}
-.fx-duel .bull{background-image:url(bull.jpg);--dir:1}
-.fx-duel .bear{background-image:url(bear.jpg);--dir:-1;animation-delay:90ms}
-.fx-duel:after{content:'';position:absolute;left:50%;top:34%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 8px 3px #ffbc61;animation:fx-hit 2.8s infinite;opacity:0}
-@keyframes fx-strike{
- 0%,55%,100%{transform:none}
- 16%{transform:translateX(calc(-.1em * var(--dir))) rotate(calc(-8deg * var(--dir)))}
- 26%,29%{transform:translate(calc(.16em * var(--dir)),-.04em) rotate(calc(7deg * var(--dir)))}
- 39%{transform:translateX(calc(-.05em * var(--dir)))}
+.fx-duel{--cycle:2.35s;display:inline-flex;position:relative;justify-content:center;width:3.6em;height:1em;font-size:clamp(26px,min(2.85vw,5vh),45px);mix-blend-mode:screen}
+.fx-duel i{width:1em;height:1em;background:center/contain no-repeat;mix-blend-mode:screen;animation:fx-approach var(--cycle) linear infinite}
+.fx-duel .bull{background-image:url(bull.jpg);--start:-80%;--end:11%}
+.fx-duel .bear{background-image:url(bear.jpg);--start:80%;--end:-11%}
+.fx-duel:after{content:'';position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);width:.1em;height:.1em;border-radius:50%;background:white;box-shadow:0 0 .22em .07em #ffbc61;animation:fx-hit var(--cycle) linear infinite;opacity:0}
+@keyframes fx-approach{
+ 0%{transform:translateX(var(--start));opacity:0;animation-timing-function:cubic-bezier(.38,.2,.68,.58)}
+ 12%{opacity:1}
+ 68%,82%{transform:translateX(var(--end));opacity:1}
+ 98%,100%{transform:translateX(var(--end));opacity:0}
 }
-@keyframes fx-hit{0%,26%,39%,100%{opacity:0}30%{opacity:1}}
+@keyframes fx-hit{0%,66%,82%,100%{opacity:0}69%{opacity:1}}
 #forex[inert] .fx-duel :is(i),#forex[inert] .fx-duel:after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.fx-duel i,.fx-duel:after{animation:none}}
 @media(max-width:920px){
