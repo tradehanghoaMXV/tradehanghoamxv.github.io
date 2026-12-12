@@ -12,11 +12,18 @@ function el(tag,text,cls){
 function link(text,url){
  const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
 }
+// Editorial USD volatility ratings. External calendar updates never override them.
+const usdImpact={
+ fed:'High',statement:'High',outlook:'High',press:'High',minutes:'Medium',speech:'Medium',
+ cpi:'High',cpiy:'High',core:'High',corey:'High',ppi:'Medium',coreppi:'Medium',
+ pce:'High',corepce:'High',jobs:'High',unrate:'High',pay:'High',claims:'Medium',
+ jolts:'Medium',gdp:'High',sales:'High',exauto:'High',ism:'Medium',services:'Medium',adp:'Medium'
+};
 function impact(level){
  const labels={High:'Cao',Medium:'Trung bình',Low:'Thấp'};
  const code=Object.hasOwn(labels,level)?level:'Unknown';
  const badge=el('span',labels[code]||'Chưa rõ','fx-impact '+code);
- badge.title=code==='Unknown'?'Chưa có xếp hạng cho lần công bố này':'Tác động dự kiến lên USD · Forex Factory';
+ badge.title=code==='Unknown'?'Chưa có xếp hạng cho lần công bố này':'Tác động dự kiến lên USD · Vũ Trụ Trading';
  if(code==='High'){
   const duel=el('span','','fx-duel');
   duel.setAttribute('aria-hidden','true');
@@ -42,7 +49,7 @@ function draw(){
   desc.append(title,el('small',[e.group,e.period,e.tentative?'Giờ dự kiến':'',e.cached?'Lịch lưu':''].filter(Boolean).join(' · ')));
   const forecast=el('span',e.forecast||'—',e.forecast?'':'fx-empty');
   const prev=e.resultUrl&&e.previous?link(e.previous,e.resultUrl):el('span',e.previous||'—',e.previous?'':'fx-empty');
-  r.append(at,desc,impact(e.impact),forecast,prev);list.append(r)
+  r.append(at,desc,impact(usdImpact[e.id]),forecast,prev);list.append(r)
  }
  $('calendar').disabled=!events.length;
  $('nav').hidden=last===0;
