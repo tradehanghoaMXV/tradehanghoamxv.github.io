@@ -27,7 +27,6 @@ function impact(level){
  if(code==='High'){
   const duel=el('span','','fx-duel');
   duel.setAttribute('aria-hidden','true');
-  duel.append(el('i','','bull'),el('i','','bear'));
   badge.prepend(duel)
  }
  return badge
