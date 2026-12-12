@@ -57,16 +57,33 @@ if(gl){
  float fb(vec2 p){return n(p)*.56+n(p*2.13)*.25+n(p*4.3)*.12+n(p*8.7)*.07;}
  void main(){
  vec3 N=normalize(v);
- float x=atan(N.x,N.z)+t*.018;
- vec2 q=vec2(x,N.y);
- float f=fb(q*vec2(5.,15.));
- float y=N.y+.055*f+.007*sin(17.*x+f*6.);
- float band=.52+.25*sin(y*23.+f)+.14*sin(y*53.)+.10*sin(y*128.)+.07*sin(y*234.)+.18*fb(q*34.);
- vec3 gold=mix(vec3(.44,.19,.09),vec3(1.05,.89,.65),band);
- float sea=fb(q*4.+f)+.28*fb(q*23.);
- vec3 ocean=mix(vec3(.018,.12,.31),vec3(.17,.68,.85),smoothstep(-.24,.23,sea));
- ocean=mix(ocean,vec3(.84,.96,1.),smoothstep(.08,.34,sea+.18*f));
- vec3 col=mix(gold,ocean,blue);
+ vec3 col;
+ if(blue>.5){
+  vec2 q=vec2(atan(N.x,N.z)+t*.018,N.y);
+  float f=fb(q*vec2(5.,15.));
+  float sea=fb(q*4.+f)+.28*fb(q*23.);
+  vec3 ocean=mix(vec3(.018,.12,.31),vec3(.17,.68,.85),smoothstep(-.24,.23,sea));
+  col=mix(ocean,vec3(.84,.96,1.),smoothstep(.08,.34,sea+.18*f));
+ }else{
+  // Rotate the surface coordinates around the local polar axis. Lighting stays in place.
+  float theta=t*.17;
+  vec2 meridian=mat2(cos(theta),sin(theta),-sin(theta),cos(theta))*N.xz;
+  float lon=atan(meridian.x,meridian.y);
+  vec2 cloud=meridian*vec2(4.,3.)+vec2(1.8,14.)*N.y;
+  float f=fb(cloud);
+  float y=N.y+.095*f+.018*sin(9.*lon+f*5.)*length(meridian);
+  // Unevenly spaced oval storms embedded in the rotating bands.
+  float phase=4.*lon+.8*sin(lon)+.44;
+  float latitude=.24+.19*sin(lon+.34)+.055*cos(3.*lon);
+  vec2 delta=vec2(2.*sin(phase*.5), (N.y-latitude)*9.);
+  float r=length(delta)+.12*f;
+  float storm=1.-smoothstep(.48,1.42,r);
+  y+=storm*(N.y-latitude)*.72;
+  float band=.52+.25*sin(y*23.+f)+.14*sin(y*53.)+.09*sin(y*128.)+.055*sin(y*234.)+.32*fb(cloud*2.5);
+  col=mix(vec3(.44,.19,.09),vec3(1.05,.89,.65),band);
+  vec3 swirl=mix(vec3(.53,.18,.065),vec3(1.,.82,.54),smoothstep(.16,.95,r)+.14*sin(17.*r+5.*f));
+  col=mix(col,swirl,storm*.91);
+ }
  vec3 L=normalize(vec3(mix(-.82,.86,blue),.73,.16));
  float light=max(dot(N,L),0.);
  float rim=pow(1.-max(0.,N.z),3.);
