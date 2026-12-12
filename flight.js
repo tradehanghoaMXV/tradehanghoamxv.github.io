@@ -237,7 +237,7 @@ document.addEventListener('touchend',e=>{
  touch=null;
 },{passive:true});
 document.onkeydown=e=>{
- if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.matches('button,input,select,textarea'))return;
  if(['Home','End'].includes(e.key)){e.preventDefault();go(e.key==='Home'?0:2,true);return}
  const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];
  if(d){e.preventDefault();const a=pages[target].querySelector('article');if(a&&canScroll(a,d))a.scrollBy(0,d*a.clientHeight*.7);else step(d)}

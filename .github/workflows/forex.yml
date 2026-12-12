@@ -1,0 +1,44 @@
+name: Tin Forex
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: forex-calendar
+  cancel-in-progress: false
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh future USD releases
+        run: python update_forex.py
+      - name: Publish calendar on change or heartbeat
+        run: |
+          if python - <<'PY'
+          import json, subprocess, datetime as dt
+          old=json.loads(subprocess.check_output(['git','show','HEAD:forex.json']))
+          new=json.load(open('forex.json'))
+          a,b=[dt.datetime.fromisoformat(x.pop('updatedAt')) for x in (old,new)]
+          exit(0 if old == new and (b-a).total_seconds()<10800 and '${{ github.event_name }}'!='workflow_dispatch' else 1)
+          PY
+          then
+            echo "Calendar unchanged"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add forex.json
+          git diff --cached --quiet || git commit -m "Refresh upcoming Forex calendar"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
