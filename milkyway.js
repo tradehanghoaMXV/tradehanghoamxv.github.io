@@ -1,7 +1,7 @@
 (()=>{
 const canvas=document.querySelector('.sky canvas'),main=document.querySelector('main');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gl=window.THREE&&canvas.getContext('webgl2',{alpha:true});
+const gl=window.THREE&&canvas.getContext('webgl2',{alpha:false,depth:false,antialias:false});
 const motionSpeed=1.2;
 let time=0,last=0,draw,resize;
 const stars=[],N=1700;
@@ -71,7 +71,9 @@ lanes.forEach(([width,...path],id)=>{
 });
 const keys=Uint32Array.from(entries),tiles=Uint16Array.from(coords);
 const weights=Float32Array.from(strength,(v,i)=>v/Math.max(1,weight[keys[i]]));
-const activeCells=Uint32Array.from(Array.from(weight.keys()).filter(k=>weight[k]>0));
+const activeCells=[];
+for(let k=0;k<area;k++)if(weight[k]>0)activeCells.push(k);
+entries.length=coords.length=strength.length=0;
 const field=new Float32Array(area),packed=new Uint8Array(area).fill(128);
 // Confine the moving material to ridges in the actual plate. Calculate once,
  // before the first frame, for both WebGL and the 2D renderer.
@@ -113,12 +115,43 @@ function advance(){
  for(let i=0;i<activeCells.length;i++){const k=activeCells[i];packed[k]=Math.min(255,Math.max(0,128+Math.round(field[k])))}
 }
 if(gl){
- const renderer=new THREE.WebGLRenderer({context:gl,canvas,alpha:true});
+ const renderer=new THREE.WebGLRenderer({context:gl,canvas,alpha:false});
  const scene=new THREE.Scene(),camera=new THREE.Camera();
- const flow=new THREE.DataTexture(packed,fw,fh,THREE.RedFormat);
- flow.minFilter=flow.magFilter=THREE.LinearFilter;flow.needsUpdate=true;
- const uniforms={flow:{value:flow},seconds:{value:0},ratio:{value:1},offsetX:{value:.6},photo:{value:null}};
- const photo=new THREE.TextureLoader().load(window.galaxySource,()=>{uniforms.photo.value=photo;fitToPlate(photo.image);begin()},undefined,()=>{canvas.dataset.engine='texture-error'});
+ // Upload fixed arc coordinates once. Each point contributes to one texel
+ // of the low-resolution density map, including overlaps between arms.
+ const target=new THREE.WebGLRenderTarget(fw,fh,{depthBuffer:false,stencilBuffer:false});
+ const strip=new THREE.DataTexture(noise,128,512,THREE.RedFormat);
+ strip.wrapS=THREE.RepeatWrapping;
+ strip.minFilter=strip.magFilter=THREE.LinearFilter;strip.needsUpdate=true;
+ const uniforms={flow:{value:target.texture},seconds:{value:0},ratio:{value:1},offsetX:{value:.6},photo:{value:null}};
+ const fieldScene=new THREE.Scene();
+ const phase={value:0};
+ function uploadLanes(){
+   const data=new Float32Array(keys.length*3);
+   for(let i=0;i<keys.length;i++){
+     data[3*i]=keys[i];data[3*i+1]=tiles[i];data[3*i+2]=weights[i]
+   }
+   const geometry=new THREE.BufferGeometry();
+   geometry.setAttribute('position',new THREE.BufferAttribute(data,3));
+   const material=new THREE.ShaderMaterial({uniforms:{strip:{value:strip},phase},transparent:true,
+    depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
+    vertexShader:`
+      uniform sampler2D strip;uniform float phase;
+      varying float delta;
+      void main(){
+        float k=position.x,t=position.y;
+        vec2 uv=(vec2(mod(t,128.),floor(t/128.))+.5)/vec2(128.,512.);
+        delta=(texture2D(strip,uv-vec2(phase,0.)).r*255.-128.)*position.z/127.;
+        vec2 xy=(vec2(mod(k,836.),floor(k/836.))+.5)/vec2(836.,471.);
+        gl_Position=vec4(xy*2.-1.,0.,1.);gl_PointSize=1.;
+      }`,
+    fragmentShader:`varying float delta;void main(){gl_FragColor=vec4(max(delta,0.),max(-delta,0.),0.,1.);}`});
+   const points=new THREE.Points(geometry,material);points.frustumCulled=false;fieldScene.add(points);
+ }
+ const image=new Image(),photo=new THREE.Texture(image);
+ image.onload=()=>{photo.needsUpdate=true;uniforms.photo.value=photo;fitToPlate(image);uploadLanes();begin()};
+ image.onerror=()=>{canvas.dataset.engine='texture-error'};
+ image.src=window.galaxySource;
  photo.generateMipmaps=true;photo.minFilter=THREE.LinearMipmapLinearFilter;
  const disk=new THREE.ShaderMaterial({uniforms,depthWrite:false,depthTest:false,
  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
@@ -130,10 +163,14 @@ if(gl){
    float aspect=1672./941.;
    vec2 crop=min(vec2(ratio/aspect,aspect/ratio),vec2(1.));
    vec2 uv=(v-vec2(offsetX,.5))*crop+vec2(offsetX,.5);
-   float density=(texture2D(flow,vec2(uv.x,1.-uv.y)).r*255.-128.)/127.;
+   vec2 channels=texture2D(flow,vec2(uv.x,1.-uv.y)).rg;
+   float density=channels.r-channels.g;
    vec3 body=texture2D(photo,uv).rgb;
    vec3 color=body+body*(1.-body)*density*.86;
-   gl_FragColor=vec4(color,1.);
+   float shade=1.-smoothstep(.0,.32,v.y);
+   float vignette=1.-smoothstep(0.,1.,length((v-vec2(.5,.72))/vec2(.46,.22)));
+   color=mix(color,vec3(.005,.024,.094),vignette*.46);
+   gl_FragColor=vec4(mix(color,vec3(.012,.027,.086),shade*.73),1.);
  }`});
  const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),disk);
  quad.frustumCulled=false;scene.add(quad);
@@ -154,8 +191,12 @@ if(gl){
  power=(.17+.49*q)*(.64+.36*sin(seconds*.67+position.y*37.))*smoothstep(.04,.25,r);
  }`,fragmentShader:`varying float power;void main(){vec2 p=gl_PointCoord-.5;float f=max(0.,1.-4.*dot(p,p));gl_FragColor=vec4(.89,.91,1.,power*f*f);}`});
  const pts=new THREE.Points(geom,light);pts.frustumCulled=false;scene.add(pts);
- resize=()=>{uniforms.ratio.value=innerWidth/innerHeight;uniforms.offsetX.value=innerWidth<=700?.69:.6;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight,false)};
- draw=()=>{advance();flow.needsUpdate=true;uniforms.seconds.value=time;renderer.render(scene,camera)};
+ resize=()=>{uniforms.ratio.value=innerWidth/innerHeight;uniforms.offsetX.value=innerWidth<=700?.69:.6;renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(2200000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false)};
+ draw=()=>{
+   phase.value=(time/(motionSpeed*period))%1;uniforms.seconds.value=time;
+   renderer.setRenderTarget(target);renderer.render(fieldScene,camera);
+   renderer.setRenderTarget(null);renderer.render(scene,camera)
+ };
 }else{
  const ctx=canvas.getContext('2d');
  const source=new Image();
@@ -190,12 +231,12 @@ if(gl){
  source.onload=()=>{fitToPlate(source);begin()};source.src=window.galaxySource
 }
 function begin(){
- resize();draw();canvas.dataset.engine=gl?'webgl':'2d';
+ resize();draw();canvas.dataset.engine=gl?'webgl':'2d';canvas.parentElement.classList.add('ready');
  window.addEventListener('resize',()=>{resize();draw()});
  if(!still)requestAnimationFrame(frame)
 }
 function frame(now){
- if(!document.hidden&&!document.body.classList.contains('away')){time+=last?motionSpeed*Math.min(.15,(now-last)/1000):0;last=now;draw()}else last=0
+ if(!document.hidden&&!document.body.classList.contains('away')){if(!last||now-last>=(gl?0:32)){time+=last?motionSpeed*Math.min(.15,(now-last)/1000):0;last=now;draw()}}else last=0
  requestAnimationFrame(frame)
 }
 })();

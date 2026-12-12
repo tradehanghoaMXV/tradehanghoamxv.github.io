@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050916' rx='8'/%3E%3Cpath fill='%23ffdda6' d='M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="galaxy.webp" fetchpriority="high">
 <title>Vũ Trụ Trading</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050916;color:#fff;font:15px "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}header,nav,.next,.row,.video,aside{display:flex;align-items:center}header{position:fixed;z-index:5;top:0;width:100%;padding:3.6vh 5vw;justify-content:center;background:linear-gradient(#03081899,transparent)}
@@ -16,19 +17,19 @@ h1,h2{font:normal clamp(64px,8.6vw,180px)/1.15 "Times New Roman",serif;letter-sp
 .mouse{width:22px;height:34px;border:1.5px solid;border-radius:15px;display:grid;justify-items:center;padding-top:6px}.mouse:before{content:"";background:currentColor;width:2px;height:7px;animation:drop 1.8s infinite}@keyframes drop{to{transform:translateY(10px);opacity:0}}
 aside{position:fixed;right:3.3vw;top:50%;transform:translateY(-50%);flex-direction:column;z-index:4}aside a{width:32px;height:34px;display:grid;place-items:center}aside a:before{content:"";width:5px;height:5px;border-radius:100%;background:#fff9}aside .on:before{background:#ffe2bb;outline:1px solid #ffe2bb;outline-offset:6px}
 
-#gia,#video{background:radial-gradient(ellipse at 20% 45%,#152342,transparent 65%),#050916}#video{background:linear-gradient(95deg,#040818 25%,#090c21ba),url(galaxy.png) center/cover}
+#gia,#video{background:radial-gradient(ellipse at 20% 45%,#152342,transparent 65%),#050916}#video{background:linear-gradient(95deg,#040818 25%,#090c21ba),url(galaxy.webp) center/cover}
 article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}h2{font-size:clamp(36px,5vw,86px);margin:0 0 3vh}.row,.video{border-top:1px solid #ffffff30;min-height:8vh;padding:10px 0;gap:10px;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;font-size:clamp(15px,1.4vw,24px)}.row small,footer{color:#b8bfd3;font-size:13px}.row strong,.row span{text-align:right}.row svg{width:100%;max-height:38px}.video{justify-content:space-between;font-size:clamp(16px,1.65vw,28px);padding:3vh 0}.video span{color:#ffdfb1;font-size:24px}.more{display:inline-block;margin-top:3vh;border-bottom:1px solid #ffffff66;padding:6px 0}footer{margin-top:2vh}
 @media(max-width:700px){nav a{font-size:12px}nav a:first-child{display:none}nav{gap:18px}h1{font-size:16vw}em{display:block}.hero{top:33%}aside{right:0}.next{font-size:9px;letter-spacing:2px}.sky img{object-position:69% center}article{width:84%}.row{grid-template-columns:1.5fr 1fr .95fr;gap:5px;font-size:14px}.row svg{display:none}.row small{grid-row:2;grid-column:2;text-align:right;font-size:11px}.row span{grid-column:3;grid-row:1}.video{padding:2vh 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
 @font-face{font-family:"Saira Stencil One";src:url("font-preview/sairastencilone-heavy.ttf") format("truetype");font-display:swap}
 @font-face{font-family:Space;src:url(space.ttf)}
-.sky{background:url(galaxy.png) 60% center/cover #02040f}
+.sky{background:url(galaxy.webp) 60% center/cover #02040f}
 .sky:after{background:linear-gradient(transparent 68%,#030716bb),radial-gradient(ellipse 46% 22% at 50% 28%,#01061877,transparent)}
 .hero{top:27%}h1,h2{font-family:Space,"Segoe UI",sans-serif;font-weight:550;letter-spacing:-.055em}h1{font-family:"Saira Stencil One",sans-serif;text-transform:uppercase;letter-spacing:normal;font-weight:400;font-size:min(8.1vw,13vh);line-height:1.23}em{font-style:normal;font-weight:400;color:#ffdda6}
 .star{margin-bottom:1.4vh}
 @media(max-width:700px){nav a:first-child{display:block}h1{font-size:min(15vw,9vh);line-height:1.16}.sky{background-position:69% center}.hero{top:26%}.star{font-size:16px}}
-</style><link rel="stylesheet" href="flight.css?v=4">
+</style><link rel="stylesheet" href="flight.css?v=5">
 <header><nav><a href="#home">Trang chủ</a><a href="#gia">Bảng giá</a><a href="#video">Góc nhìn</a></nav></header>
 <div class="sky"><canvas></canvas></div><canvas id="space" aria-hidden="true"></canvas>
 <main>
@@ -39,7 +40,7 @@ article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}
 <section id="video"><article><h2>Góc nhìn liên thị trường</h2><div id="clips"></div><a class="more" href="#home">Về đầu trang ↑</a></article></section>
 </main>
 <aside><a href="#home" aria-label="Trang chủ"></a><a href="#gia" aria-label="Bảng giá"></a><a href="#video" aria-label="Góc nhìn"></a></aside>
-<script src="three.min.js"></script><script>window.galaxySource="galaxy.png";</script><script src="milkyway.js?v=10"></script><script>
+<script defer src="three.min.js"></script><script>window.galaxySource="galaxy.webp";</script><script defer src="milkyway.js?v=11"></script><script>
 const $=s=>document.querySelector(s),main=$('main'),pages=[...document.querySelectorAll('section')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const snapshot={"updatedAt": "2026-12-12T00:26:33.350300+00:00", "prices": [{"name": "Ng\u00f4", "code": "ZC", "price": "444.50", "unit": "\u00a2/gi\u1ea1", "ch": -0.45, "intraday": [443.0, 443.0, 442.75, 443.25, 443.25, 443.5, 444.25, 444.0, 443.75, 443.5, 443.5, 445.0, 446.5, 446.5, 447.5, 448.0, 448.0, 447.5, 447.5, 448.0, 448.0, 447.0, 447.0, 447.5, 447.25, 447.75, 448.0, 448.5, 448.25, 448.5, 448.5, 448.75, 449.25, 448.75, 448.5, 447.75, 448.5, 449.0, 447.5, 447.0, 446.25, 446.75, 446.0, 446.25, 446.0, 446.25, 444.5, 445.25, 445.25, 446.5, 445.25, 445.5, 444.5, 444.0, 444.5, 444.5]}, {"name": "L\u00faa m\u00ec", "code": "ZW", "price": "560.00", "unit": "\u00a2/gi\u1ea1", "ch": -1.19, "intraday": [557.0, 557.0, 556.75, 558.75, 559.5, 560.25, 561.75, 561.0, 559.5, 559.5, 559.0, 561.25, 564.5, 565.25, 565.5, 565.75, 565.0, 564.25, 564.5, 566.5, 566.25, 564.75, 564.25, 564.75, 564.75, 565.5, 565.5, 566.5, 565.5, 566.25, 566.25, 568.0, 568.0, 567.75, 566.75, 564.0, 565.25, 564.5, 564.25, 562.75, 562.0, 562.0, 560.5, 560.25, 562.0, 562.25, 561.0, 563.0, 564.0, 564.0, 562.25, 562.5, 561.5, 560.25, 560.0, 560.0]}, {"name": "\u0110\u1eadu t\u01b0\u01a1ng", "code": "ZS", "price": "1264.75", "unit": "\u00a2/gi\u1ea1", "ch": -0.57, "intraday": [1264.25, 1264.5, 1263.75, 1264.25, 1263.75, 1264.0, 1266.25, 1265.0, 1263.75, 1264.0, 1265.0, 1266.25, 1269.5, 1269.0, 1270.5, 1270.75, 1270.25, 1268.5, 1268.25, 1268.75, 1268.75, 1267.0, 1266.5, 1268.0, 1268.5, 1269.25, 1269.75, 1271.25, 1271.25, 1271.5, 1271.25, 1274.25, 1273.25, 1271.5, 1272.25, 1276.75, 1276.75, 1276.75, 1277.5, 1277.25, 1276.5, 1273.5, 1271.5, 1269.75, 1272.0, 1271.0, 1266.75, 1267.75, 1269.25, 1270.75, 1265.0, 1266.25, 1265.0, 1264.0, 1264.75, 1264.75]}, {"name": "D\u1ea7u \u0111\u1eadu t\u01b0\u01a1ng", "code": "ZL", "price": "56.70", "unit": "\u00a2/pound", "ch": -2.76, "intraday": [57.45, 57.46, 57.38, 57.4, 57.35, 57.34, 57.37, 57.35, 57.35, 57.32, 57.32, 57.39, 57.55, 57.51, 57.64, 57.75, 57.65, 57.62, 57.62, 57.56, 57.52, 57.32, 57.25, 57.24, 57.31, 57.4, 57.45, 57.51, 57.6, 57.61, 57.55, 57.56, 57.66, 57.55, 57.47, 57.1, 56.95, 56.96, 56.86, 56.94, 57.11, 56.99, 57.01, 56.89, 56.98, 56.84, 56.83, 56.88, 56.91, 56.92, 56.77, 56.73, 56.82, 56.67, 56.7, 56.7]}, {"name": "Kh\u00f4 \u0111\u1eadu t\u01b0\u01a1ng", "code": "ZM", "price": "342.50", "unit": "$/t\u1ea5n thi\u1ebfu", "ch": 0.0, "intraday": [343.5, 343.6, 343.6, 343.8, 343.6, 343.7, 344.3, 344.3, 343.7, 343.8, 344.2, 344.4, 345.6, 345.5, 345.8, 346.3, 346.6, 346.2, 345.9, 346.6, 346.3, 345.8, 345.8, 346.4, 346.3, 346.5, 346.5, 346.8, 346.6, 346.8, 346.8, 347.0, 346.4, 345.0, 345.9, 346.8, 346.6, 347.4, 347.9, 347.8, 346.1, 345.5, 345.5, 344.8, 345.7, 345.8, 344.2, 344.2, 344.4, 344.7, 343.9, 343.8, 342.9, 342.4, 342.5, 342.5]}]};
 function prices(data){
@@ -56,6 +57,6 @@ if(location.protocol.startsWith('http'))fetch('prices.json',{cache:'no-store'}).
 for(const [title,url] of [["Si\u00eau IPO Anthropic h\u00fat ti\u1ec1n \u2014 BTC th\u1ee7ng n\u1ec1n $64K (H1)", "https://www.tiktok.com/@wayturtles/video/7709768257372261652"], ["ETF Ph\u1ed1 Wall x\u1ea3 $240M \u00b7 MSTR -3.55% \u2014 N\u1ec1n $64K \u0111\u00e3 g\u00e3y", "https://www.tiktok.com/@wayturtles/video/7709728229594058005"], ["C\u1eadp nh\u1eadt V\u00e0ng (GC=F) ng\u00e0y 17/11 \u00b7 Khung H1", "https://www.tiktok.com/@wayturtles/video/7708966808048454964"]]){
 const a=document.createElement('a');a.className='video';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title;const icon=document.createElement('span');icon.textContent='↗';a.append(icon);$('#clips').append(a)
 }
-</script><script src="flight.js?v=5"></script></html>
+</script><script defer src="flight.js?v=6"></script></html>
 
 

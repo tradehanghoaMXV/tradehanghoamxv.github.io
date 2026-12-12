@@ -1,6 +1,6 @@
 (()=>{
 const screen=$('#space'),sky=$('.sky'),clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
-let shortcut=false;
+let shortcut=false,lastIdle=0;
 let target=0,pos=0,start=0,from=0,duration=0,lock=0,clock=0,last=0;
 const small=()=>innerWidth<=920;
 const gl=window.THREE&&screen.getContext('webgl2',{alpha:true,antialias:true});
@@ -99,14 +99,27 @@ if(gl){
  return {group,uniforms,moon}
  }
  const planets=[world(false),world(true)];
- const geo=new THREE.BufferGeometry(),arr=new Float32Array(dust.length*6),colors=new Float32Array(arr.length);
- geo.setAttribute('position',new THREE.BufferAttribute(arr,3).setUsage(THREE.DynamicDrawUsage));
- geo.setAttribute('color',new THREE.BufferAttribute(colors,3).setUsage(THREE.DynamicDrawUsage));
- const lines=new THREE.LineSegments(geo,new THREE.ShaderMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
- vertexShader:`varying float brightness;void main(){brightness=color.b;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
- fragmentShader:`varying float brightness;void main(){gl_FragColor=vec4(.78,.86,1.,brightness*.82);}`}));
+ // Both ends of every streak share the same seed. Project them on the GPU.
+ const geo=new THREE.BufferGeometry(),seeds=new Float32Array(dust.length*8);
+ dust.forEach((row,i)=>{seeds.set(row,i*8);seeds.set(row,i*8+4)});
+ geo.setAttribute('position',new THREE.BufferAttribute(seeds,4));
+ const flight={center:{value:new THREE.Vector2()},travel:{value:0},speed:{value:0},fade:{value:0}};
+ const lines=new THREE.LineSegments(geo,new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,uniforms:flight,
+ transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,
+ vertexShader:`precision highp float;
+ in vec4 position;uniform vec2 center;uniform float travel,speed,fade;out float brightness;
+ void main(){
+  float d=mod(position.z-travel*1.08+2.65,2.65)+.06;
+  float endPoint=float(gl_VertexID%2);
+  float depth=d*(1.+endPoint*(.0015+.036*speed/(d+.24)));
+  vec2 xy=position.xy/depth+center;
+  float alpha=(.14+.84*position.w)*smoothstep(0.,.5,2.68-d)*smoothstep(0.,.2,d-.06)*fade;
+  brightness=alpha*mix(1.,.24,endPoint);
+  gl_Position=vec4(xy*2.-1.,1.00002-.02/(depth*14.),1.);
+ }`,
+ fragmentShader:`precision highp float;in float brightness;out vec4 outputColor;void main(){outputColor=vec4(.78,.86,1.,brightness*.82);}`}));
  lines.frustumCulled=false;scene.add(lines);
- resize=()=>{renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()};
+ resize=()=>{renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(1850000/(innerWidth*innerHeight))));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()};
  draw=(p,path)=>{
  const {first,second,cx,cy,speed,travel}=path;
  const H=2*Math.tan(26*Math.PI/180),W=H*camera.aspect;
@@ -123,17 +136,8 @@ if(gl){
   moon.position.set(1.54*Math.cos(phase),.27+.38*Math.sin(phase),1.53*Math.sin(phase))
  }
  });
- for(let i=0;i<dust.length;i++){
- const [x,y,z,q]=dust[i],j=i*6;
- const d=((z-travel*1.08+2.65)%2.65)+.06;
- const alpha=(.14+.84*q)*smooth((2.68-d)*2)*smooth((d-.06)*5)*smooth(p*3);
- const length=d*(.0015+.036*speed/(d+.24));
- for(let m=0;m<2;m++){
- const a=j+3*m,depth=d+length*m;
- arr[a]=(x+(cx-.5)*depth)*W*14;arr[a+1]=(y+(.5-cy)*depth)*H*14;arr[a+2]=camera.position.z-depth*14;
- const b=alpha*(m?.24:1);colors[a]=b*.79;colors[a+1]=b*.87;colors[a+2]=b;
- }}
- geo.attributes.position.needsUpdate=geo.attributes.color.needsUpdate=true;
+ flight.center.value.set(cx-.5,.5-cy);
+ flight.speed.value=speed;flight.travel.value=travel;flight.fade.value=smooth(p*3);
  renderer.render(scene,camera)
  };
 }else{
@@ -175,8 +179,6 @@ function paint(){
  page.style.opacity=opacity;
  page.style.visibility=opacity>0?'visible':'hidden';
  page.inert=d>.06;
- const content=page.querySelector('article,.hero');
- content.style.scale=String(i?1-.06*(1-opacity):1+.22*(1-opacity));
  });
  draw(travelPos,path);
 }
@@ -188,7 +190,8 @@ function tick(now){
  pos=from+(target-from)*(.5-.5*Math.cos(Math.PI*v));
  if(v>=1){pos=target;duration=0;shortcut=false}
  }
- if(duration||pos>0||last===0||pos===target&&from!==target){paint();if(!duration)from=target}
+ if(duration||last===0||from!==target){paint();if(!duration)from=target}
+ else if(pos>0&&now-lastIdle>=32){draw(pos,route(pos));lastIdle=now}
  }
  last=now;
  if(!reduce)requestAnimationFrame(tick)

@@ -64,3 +64,10 @@ article:before{content:"";height:2px;width:54px;display:block;margin:0 0 2.5vh;b
  #video h2{font-size:9.2vw;margin-bottom:3dvh}
  #video .video{padding:2.7dvh 0}
 }
+/* Keep the image placeholder only until the animated canvas takes over. */
+.sky.ready{background:none}
+.sky:has(canvas[data-engine="webgl"]):after{display:none}
+section{will-change:opacity}
+article,.hero{will-change:transform,opacity}
+article,h1,h2,.next{text-shadow:none}
+.sky:not(.ready) canvas{visibility:hidden}
