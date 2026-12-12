@@ -1,507 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="referrer" content="no-referrer">
-<title>GrainDesk – Góc nhìn thị trường ngũ cốc</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050916' rx='8'/%3E%3Cpath fill='%23ffdda6' d='M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2'/%3E%3C/svg%3E">
+<title>Vũ Trụ Trading</title>
 <style>
-:root{--bg:#07100b;--glass:rgba(22,40,30,.55);--line:rgba(120,200,150,.14);--green:#3ddc84;--red:#ff6b6b;--gold:#e8b84a;--txt:#eef5f0;--mute:#8fa89a}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Be Vietnam Pro',sans-serif;color:var(--txt);min-height:100vh;
- background:radial-gradient(1200px 600px at 10% -10%,#163a26 0%,transparent 60%),radial-gradient(900px 500px at 100% 100%,#1b2f12 0%,transparent 55%),var(--bg)}
-a{color:inherit;text-decoration:none}
-.mono{font-family:'JetBrains Mono',monospace}
-.app{max-width:1360px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
-.panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);padding:22px}
-/* LEFT */
-.left{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px;align-self:start}
-.topbar{display:flex;justify-content:space-between;align-items:center}
-.logo{display:inline-flex;align-items:center;gap:12px;padding:6px 18px 6px 8px;border-radius:16px;background:linear-gradient(135deg,#07130d 0%,rgba(22,45,32,.85) 55%,rgba(45,20,22,.7) 100%);border:1px solid rgba(232,184,74,.5);box-shadow:0 0 26px rgba(61,220,132,.18),0 0 26px rgba(255,92,92,.12)}
-.logo .bb-pair{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:12px;background:#050c08;border:1px solid rgba(255,255,255,.12)}
-.logo .bb-ic{width:34px;height:34px;border-radius:8px;object-fit:cover;display:block}
-.logo .bb-ic.bull{box-shadow:0 0 10px rgba(61,220,132,.45);border:1px solid rgba(61,220,132,.45)}
-.logo .bb-ic.bear{box-shadow:0 0 10px rgba(255,92,92,.45);border:1px solid rgba(255,92,92,.45)}
-.logo .zap{font-size:14px;filter:drop-shadow(0 0 6px var(--gold));margin:0 1px}
-.logo .brand-wrap{display:flex;flex-direction:column;line-height:1.05}
-.logo .brand{font-family:'Chakra Petch',sans-serif;font-size:1.45rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;background:linear-gradient(90deg,#3ddc84 0%,#fff 45%,var(--gold) 75%,#ff6b6b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.logo .brand-sub{font-size:.62rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);opacity:.9;margin-top:2px}
-.imp{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 10px 3px 5px;border-radius:999px;border:1px solid transparent}
-.imp.up{background:#3ddc841c;border-color:#3ddc8445}
-.imp.down{background:#ff6b6b1c;border-color:#ff6b6b45}
-.imp.wait{background:rgba(232,184,74,.14);border-color:rgba(232,184,74,.45);color:var(--gold);padding:3px 10px}
-.imp img{width:20px;height:20px;border-radius:50%;object-fit:cover;border:1px solid currentColor}
-.ev-time{font-size:10.5px;color:var(--gold);margin-top:4px}
-.ev.big{background:linear-gradient(145deg,rgba(25,52,37,.65),rgba(0,0,0,.45));border-color:rgba(61,220,132,.48);box-shadow:0 0 28px rgba(61,220,132,.14),inset 0 1px 0 rgba(255,255,255,.08)}
-.ev.big.bear{background:linear-gradient(145deg,rgba(52,22,25,.6),rgba(0,0,0,.45));border-color:rgba(255,107,107,.48);box-shadow:0 0 28px rgba(255,107,107,.14)}
-.ev.big.wait{border-color:rgba(232,184,74,.48);box-shadow:0 0 28px rgba(232,184,74,.12)}
-.ev.big .ev-time{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:3px 10px;border-radius:999px;background:rgba(232,184,74,.16);border:1px solid rgba(232,184,74,.45);color:#ffd875;font-weight:700;margin-top:6px}
-.vlink{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid rgba(61,220,132,.5);background:rgba(61,220,132,.15);color:var(--green);font-weight:600}
-.vlink.wait{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--mute);font-weight:400}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#fff;padding:8px 18px;border-radius:999px;border:1px solid rgba(255,77,109,.8);background:linear-gradient(135deg,#ff0050 0%,#ff4d6d 55%,#00f2fe 140%);box-shadow:0 0 22px rgba(255,0,80,.6),0 0 40px rgba(0,242,254,.25);animation:heartbeat 1.45s ease-in-out infinite;transform-origin:center}
-.pill:hover{filter:brightness(1.15);box-shadow:0 0 30px rgba(255,0,80,.9),0 0 50px rgba(0,242,254,.5)}
-@keyframes heartbeat{
- 0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(255,0,80,.55)}
- 14%{transform:scale(1.09);box-shadow:0 0 32px rgba(255,0,80,.95),0 0 48px rgba(0,242,254,.45)}
- 28%{transform:scale(1);box-shadow:0 0 18px rgba(255,0,80,.55)}
- 42%{transform:scale(1.06);box-shadow:0 0 28px rgba(255,0,80,.85),0 0 40px rgba(0,242,254,.35)}
- 70%{transform:scale(1);box-shadow:0 0 18px rgba(255,0,80,.55)}
+*{box-sizing:border-box}body{margin:0;background:#050916;color:#fff;font:15px "Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}header,nav,.next,.row,.video,aside{display:flex;align-items:center}header{position:fixed;z-index:5;top:0;width:100%;padding:3.6vh 5vw;justify-content:center;background:linear-gradient(#03081899,transparent)}
+nav{gap:3vw}nav a{color:#c3c8d9;font-size:14px;position:relative}nav a:hover,nav a.on,.next:hover,.video:hover,.more:hover{color:#ffe0af}nav a.on:after{content:"";position:absolute;bottom:-10px;left:30%;width:40%;height:1px;background:currentColor}
+main,section,.sky,canvas,.sky:after{position:absolute;inset:0}main{overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}section{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:grid;place-items:center;isolation:isolate}
+.sky{z-index:-1;overflow:hidden}.sky:after{content:"";background:linear-gradient(#02051333,transparent 66%,#02061699 91%,#050916),radial-gradient(ellipse 48% 23% at 50% 32%,#02091d77,transparent)}
+canvas{width:100%;height:100%}.hero{position:absolute;top:32%;transform:translateY(-50%);text-align:center}
+h1,h2{font:normal clamp(64px,8.6vw,180px)/1.15 "Times New Roman",serif;letter-spacing:-.045em;margin:0;text-shadow:0 4px 30px #050a20aa}em{color:#ffdfb1;font-weight:400}
+.star{display:flex;justify-content:center;align-items:center;gap:14px;color:#ffdfb1;font-size:23px;margin-bottom:1vh}.star:before,.star:after{content:"";width:78px;height:1px;background:linear-gradient(90deg,transparent,#ffdca6)}.star:after{transform:rotate(180deg)}
+.next{position:absolute;right:max(5vw,env(safe-area-inset-right));bottom:max(5.5%,env(safe-area-inset-bottom));flex-direction:column;gap:13px;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:500;text-shadow:0 1px 4px #000}
+.mouse{width:22px;height:34px;border:1.5px solid;border-radius:15px;display:grid;justify-items:center;padding-top:6px}.mouse:before{content:"";background:currentColor;width:2px;height:7px;animation:drop 1.8s infinite}@keyframes drop{to{transform:translateY(10px);opacity:0}}
+aside{position:fixed;right:3.3vw;top:50%;transform:translateY(-50%);flex-direction:column;z-index:4}aside a{width:32px;height:34px;display:grid;place-items:center}aside a:before{content:"";width:5px;height:5px;border-radius:100%;background:#fff9}aside .on:before{background:#ffe2bb;outline:1px solid #ffe2bb;outline-offset:6px}
+
+#gia,#video{background:radial-gradient(ellipse at 20% 45%,#152342,transparent 65%),#050916}#video{background:linear-gradient(95deg,#040818 25%,#090c21ba),url(galaxy.png) center/cover}
+article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}h2{font-size:clamp(36px,5vw,86px);margin:0 0 3vh}.row,.video{border-top:1px solid #ffffff30;min-height:8vh;padding:10px 0;gap:10px;font-variant-numeric:tabular-nums}.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;font-size:clamp(15px,1.4vw,24px)}.row small,footer{color:#b8bfd3;font-size:13px}.row strong,.row span{text-align:right}.row svg{width:100%;max-height:38px}.video{justify-content:space-between;font-size:clamp(16px,1.65vw,28px);padding:3vh 0}.video span{color:#ffdfb1;font-size:24px}.more{display:inline-block;margin-top:3vh;border-bottom:1px solid #ffffff66;padding:6px 0}footer{margin-top:2vh}
+@media(max-width:700px){nav a{font-size:12px}nav a:first-child{display:none}nav{gap:18px}h1{font-size:16vw}em{display:block}.hero{top:33%}aside{right:0}.next{font-size:9px;letter-spacing:2px}.sky img{object-position:69% center}article{width:84%}.row{grid-template-columns:1.5fr 1fr .95fr;gap:5px;font-size:14px}.row svg{display:none}.row small{grid-row:2;grid-column:2;text-align:right;font-size:11px}.row span{grid-column:3;grid-row:1}.video{padding:2vh 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+@font-face{font-family:"Saira Stencil One";src:url("font-preview/sairastencilone-heavy.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Space;src:url(space.ttf)}
+.sky{background:url(galaxy.png) 60% center/cover #02040f}
+.sky:after{background:linear-gradient(transparent 68%,#030716bb),radial-gradient(ellipse 46% 22% at 50% 28%,#01061877,transparent)}
+.hero{top:27%}h1,h2{font-family:Space,"Segoe UI",sans-serif;font-weight:550;letter-spacing:-.055em}h1{font-family:"Saira Stencil One",sans-serif;text-transform:uppercase;letter-spacing:normal;font-weight:400;font-size:min(8.1vw,13vh);line-height:1.23}em{font-style:normal;font-weight:400;color:#ffdda6}
+.star{margin-bottom:1.4vh}
+@media(max-width:700px){nav a:first-child{display:block}h1{font-size:min(15vw,9vh);line-height:1.16}.sky{background-position:69% center}.hero{top:26%}.star{font-size:16px}}
+</style><link rel="stylesheet" href="flight.css?v=4">
+<header><nav><a href="#home">Trang chủ</a><a href="#gia">Bảng giá</a><a href="#video">Góc nhìn</a></nav></header>
+<div class="sky"><canvas></canvas></div><canvas id="space" aria-hidden="true"></canvas>
+<main>
+<section id="home">
+<div class="hero"><div class="star" aria-hidden="true">✦</div><h1>Vũ Trụ <em>Trading</em></h1></div>
+<a class="next" href="#gia"><i class="mouse"></i>Cuộn để khám phá</a></section>
+<section id="gia"><article><h2>Bảng giá ngũ cốc</h2><div id="list"></div><footer></footer></article></section>
+<section id="video"><article><h2>Góc nhìn liên thị trường</h2><div id="clips"></div><a class="more" href="#home">Về đầu trang ↑</a></article></section>
+</main>
+<aside><a href="#home" aria-label="Trang chủ"></a><a href="#gia" aria-label="Bảng giá"></a><a href="#video" aria-label="Góc nhìn"></a></aside>
+<script src="three.min.js"></script><script>window.galaxySource="galaxy.png";</script><script src="milkyway.js?v=10"></script><script>
+const $=s=>document.querySelector(s),main=$('main'),pages=[...document.querySelectorAll('section')],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const snapshot={"updatedAt": "2026-12-12T00:26:33.350300+00:00", "prices": [{"name": "Ng\u00f4", "code": "ZC", "price": "444.50", "unit": "\u00a2/gi\u1ea1", "ch": -0.45, "intraday": [443.0, 443.0, 442.75, 443.25, 443.25, 443.5, 444.25, 444.0, 443.75, 443.5, 443.5, 445.0, 446.5, 446.5, 447.5, 448.0, 448.0, 447.5, 447.5, 448.0, 448.0, 447.0, 447.0, 447.5, 447.25, 447.75, 448.0, 448.5, 448.25, 448.5, 448.5, 448.75, 449.25, 448.75, 448.5, 447.75, 448.5, 449.0, 447.5, 447.0, 446.25, 446.75, 446.0, 446.25, 446.0, 446.25, 444.5, 445.25, 445.25, 446.5, 445.25, 445.5, 444.5, 444.0, 444.5, 444.5]}, {"name": "L\u00faa m\u00ec", "code": "ZW", "price": "560.00", "unit": "\u00a2/gi\u1ea1", "ch": -1.19, "intraday": [557.0, 557.0, 556.75, 558.75, 559.5, 560.25, 561.75, 561.0, 559.5, 559.5, 559.0, 561.25, 564.5, 565.25, 565.5, 565.75, 565.0, 564.25, 564.5, 566.5, 566.25, 564.75, 564.25, 564.75, 564.75, 565.5, 565.5, 566.5, 565.5, 566.25, 566.25, 568.0, 568.0, 567.75, 566.75, 564.0, 565.25, 564.5, 564.25, 562.75, 562.0, 562.0, 560.5, 560.25, 562.0, 562.25, 561.0, 563.0, 564.0, 564.0, 562.25, 562.5, 561.5, 560.25, 560.0, 560.0]}, {"name": "\u0110\u1eadu t\u01b0\u01a1ng", "code": "ZS", "price": "1264.75", "unit": "\u00a2/gi\u1ea1", "ch": -0.57, "intraday": [1264.25, 1264.5, 1263.75, 1264.25, 1263.75, 1264.0, 1266.25, 1265.0, 1263.75, 1264.0, 1265.0, 1266.25, 1269.5, 1269.0, 1270.5, 1270.75, 1270.25, 1268.5, 1268.25, 1268.75, 1268.75, 1267.0, 1266.5, 1268.0, 1268.5, 1269.25, 1269.75, 1271.25, 1271.25, 1271.5, 1271.25, 1274.25, 1273.25, 1271.5, 1272.25, 1276.75, 1276.75, 1276.75, 1277.5, 1277.25, 1276.5, 1273.5, 1271.5, 1269.75, 1272.0, 1271.0, 1266.75, 1267.75, 1269.25, 1270.75, 1265.0, 1266.25, 1265.0, 1264.0, 1264.75, 1264.75]}, {"name": "D\u1ea7u \u0111\u1eadu t\u01b0\u01a1ng", "code": "ZL", "price": "56.70", "unit": "\u00a2/pound", "ch": -2.76, "intraday": [57.45, 57.46, 57.38, 57.4, 57.35, 57.34, 57.37, 57.35, 57.35, 57.32, 57.32, 57.39, 57.55, 57.51, 57.64, 57.75, 57.65, 57.62, 57.62, 57.56, 57.52, 57.32, 57.25, 57.24, 57.31, 57.4, 57.45, 57.51, 57.6, 57.61, 57.55, 57.56, 57.66, 57.55, 57.47, 57.1, 56.95, 56.96, 56.86, 56.94, 57.11, 56.99, 57.01, 56.89, 56.98, 56.84, 56.83, 56.88, 56.91, 56.92, 56.77, 56.73, 56.82, 56.67, 56.7, 56.7]}, {"name": "Kh\u00f4 \u0111\u1eadu t\u01b0\u01a1ng", "code": "ZM", "price": "342.50", "unit": "$/t\u1ea5n thi\u1ebfu", "ch": 0.0, "intraday": [343.5, 343.6, 343.6, 343.8, 343.6, 343.7, 344.3, 344.3, 343.7, 343.8, 344.2, 344.4, 345.6, 345.5, 345.8, 346.3, 346.6, 346.2, 345.9, 346.6, 346.3, 345.8, 345.8, 346.4, 346.3, 346.5, 346.5, 346.8, 346.6, 346.8, 346.8, 347.0, 346.4, 345.0, 345.9, 346.8, 346.6, 347.4, 347.9, 347.8, 346.1, 345.5, 345.5, 344.8, 345.7, 345.8, 344.2, 344.2, 344.4, 344.7, 343.9, 343.8, 342.9, 342.4, 342.5, 342.5]}]};
+function prices(data){
+$('#list').replaceChildren();
+for(const p of data.prices){
+const r=document.createElement('div');r.className='row';
+const a=p.intraday||[],min=Math.min(...a),range=Math.max(...a)-min||1,color=p.ch<0?'#ff999e':p.ch>0?'#76e5c5':'#ddd';
+r.innerHTML='<div></div><svg viewBox="0 0 120 36" aria-hidden="true"><polyline fill="none" stroke="'+color+'" stroke-width="1.5" points="'+a.map((v,i)=>120*i/(a.length-1||1)+','+(34-32*(v-min)/range)).join(' ')+'"/></svg><strong></strong><small></small><span></span>';
+[r.children[0],r.children[2],r.children[3],r.children[4]].forEach((el,i)=>el.textContent=[p.name,p.price,p.unit,(p.ch>0?'+':'')+Number(p.ch).toFixed(2)+'%'][i]);r.lastChild.style.color=color;$('#list').append(r)
 }
-h2{font-size:28px;font-weight:700}
-.sub{color:var(--mute);font-size:13px;margin-top:-10px}
-.feed{display:flex;flex-direction:column;gap:12px}
-.ev{display:flex;gap:14px;padding:12px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.28);transition:.25s}
-.ev:hover{border-color:rgba(61,220,132,.5);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.thumb{position:relative;flex-shrink:0;width:96px;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background-size:cover;background-position:center}
-.ev.big .thumb{width:150px;aspect-ratio:3/4}
-.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
-.play{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);color:#000;display:grid;place-items:center;font-size:12px;z-index:1}
-.views{position:absolute;bottom:6px;left:8px;font-size:10px;z-index:1}
-.body{flex:1;min-width:0;display:flex;flex-direction:column}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{font-size:11px;padding:2px 9px;border-radius:20px;border:1px solid}
-.t-ngo{color:var(--gold);border-color:#e8b84a55;background:#e8b84a14}
-.t-dau{color:var(--green);border-color:#3ddc8455;background:#3ddc8414}
-.t-mi{color:#e7a76b;border-color:#e7a76b55;background:#e7a76b14}
-.t-dvu{color:#7fc8ff;border-color:#7fc8ff55;background:#7fc8ff14}
-.t-xau{color:#fbbf24;border-color:#fbbf2466;background:#fbbf2418}
-.t-btc{color:#fb923c;border-color:#fb923c66;background:#fb923c18}
-.imp{font-size:11px;font-weight:700;padding:3px 9px;border-radius:8px}
-.up{color:var(--green)}.down{color:var(--red)}
-.imp.up{background:#3ddc8420}.imp.down{background:#ff6b6b20}
-.ev h3{font-size:16px;margin:6px 0 4px;line-height:1.3}
-.ev.big h3{font-size:20px}
-.ev ul{list-style:none;font-size:13px;color:#cfdcd4}
-.ev li::before{content:"• ";color:var(--mute)}
-.more{margin-top:auto;padding-top:6px;font-size:12.5px;color:var(--mute)}
-.ev:hover .more{color:var(--green)}
-/* CTA */
-.cta{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
-.cta-box{border-radius:16px;padding:16px;border:1px solid var(--line);background:rgba(0,0,0,.3)}
-.cta-box b{display:block;font-size:15px}.cta-box small{color:var(--mute);font-size:12px}
-.tt{background:linear-gradient(135deg,#111,#1c1c1c);display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:.2s}
-.tt:hover{border-color:#ff2d55}
-.tt .go{font-size:13px;font-weight:600;color:#ff4d6d}
-.mail{background:linear-gradient(135deg,rgba(31,107,66,.55),rgba(61,220,132,.18));border-color:rgba(61,220,132,.45);box-shadow:0 0 40px rgba(61,220,132,.15)}
-.mail form{display:flex;gap:6px;margin-top:10px}
-.mail input{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font:inherit;font-size:13px;outline:none}
-.mail input:focus{border-color:var(--green)}
-.mail button{background:var(--green);color:#04210f;border:0;border-radius:10px;padding:0 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 0 18px rgba(61,220,132,.5)}
-/* RIGHT */
-.right{display:flex;flex-direction:column;gap:20px}
-.bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-.tile{border-radius:18px;padding:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(30,55,40,.6),rgba(0,0,0,.35));display:flex;flex-direction:column;transition:.2s;min-height:150px}
-.tile:hover{border-color:rgba(61,220,132,.45)}
-.tile.hero{grid-row:span 2}
-.tile .nm{font-size:13px;color:#cfdcd4;display:flex;justify-content:space-between}
-.tile .px{font-size:26px;font-weight:700;margin:6px 0 2px}
-.tile.hero .px{font-size:34px}
-.tile .ch{font-size:12px;font-weight:700;display:inline-block;padding:2px 8px;border-radius:8px;width:max-content}
-.tile svg{margin-top:auto;width:100%;height:50px}
-.tile.hero svg{height:55%}
-.unit{font-size:11px;color:var(--mute)}
-.tile .nm{align-items:flex-start}
-.ttl{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.ttl b{display:inline-block;font-size:1.1rem;font-weight:800;color:#fff;line-height:1.2;padding:5px 14px;border-radius:999px;border:1.5px solid rgba(232,184,74,.55);background:rgba(232,184,74,.1)}
-.tile.hero .ttl b{font-size:1.35rem;padding:6px 18px}
-.ttl em{font-style:normal;font-size:.72rem;color:var(--gold);letter-spacing:1px;padding-left:4px}
-.tf{font-size:.7rem;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.08);color:#cfdcd4}
-.px small{font-size:.75rem;color:var(--mute);margin-left:6px;font-weight:500}
-.axis{display:flex;justify-content:space-between;font-size:.62rem;color:var(--mute);margin-top:4px}
-.tile:not(.hero) .axis span:nth-child(2){display:none}
-.bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:20px}
-.panel h4{font-size:17px}.panel .cap{font-size:12px;color:var(--mute);margin-bottom:14px}
-.week .it{position:relative;padding:0 0 14px 18px;border-left:1px dashed var(--line);margin-left:4px}
-.week .it::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-.week .it.st-down::before{background:var(--red);box-shadow:0 0 8px var(--red)}
-.week .it.st-wait::before{background:var(--gold);box-shadow:0 0 8px var(--gold)}
-.week .it.first::before{animation:dotPulse 1.6s ease-in-out infinite}
-@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.75}}
-.week .it:last-child{padding-bottom:0}
-.week .d{font-size:11px;color:var(--gold)}
-.week .t{font-size:14px;font-weight:600}
-.week .tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.cal{display:grid;grid-template-columns:76px repeat(12,1fr);gap:3px;font-size:11px;align-items:center}
-.cal .m{text-align:center;color:var(--mute);font-size:10px}
-.cal .c{height:22px;border-radius:4px;background:rgba(255,255,255,.04)}
-.cal .p{background:linear-gradient(#3ddc84,#23a862)}.cal .h{background:linear-gradient(#f2c862,#d49c2a)}
-.cal .now{outline:1.5px solid #fff;outline-offset:1px}
-.leg{display:flex;gap:14px;font-size:11px;color:var(--mute);margin-top:12px}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.disc{font-size:11px;color:var(--mute);text-align:center;grid-column:1/-1;padding-top:4px}
-/* DESKTOP: full width, fill screen, balanced */
-@media(min-width:981px){
- html{font-size:clamp(14px,0.95vw,18px)}
- .app{max-width:none;width:100%;height:100vh;overflow:hidden;padding:clamp(14px,1.4vw,28px);gap:clamp(12px,1.2vw,22px);grid-template-columns:1.25fr 1fr;grid-template-rows:minmax(0,1fr);align-items:stretch}
- .left{position:static;align-self:stretch;min-height:0;gap:clamp(8px,1.2vh,16px);padding:clamp(14px,1.4vw,24px)}
- .feed{flex:1;min-height:0;gap:clamp(8px,1.2vh,14px)}
- .ev{flex:1;min-height:0;padding:clamp(8px,1.2vh,14px);align-items:stretch}
- .ev.big{flex:1.35}
- .thumb,.ev.big .thumb{width:clamp(120px,10vw,190px);aspect-ratio:auto;height:auto;min-height:0}
- .ev h3{font-size:1rem;margin:4px 0 3px}.ev.big h3{font-size:1.18rem}
- .ev ul{font-size:.82rem;line-height:1.42}.more{font-size:.8rem}
- h2{font-size:1.65rem}
- .cta-box{padding:clamp(10px,1.4vh,16px)}
- .right{gap:clamp(12px,1.2vw,22px);min-height:0;display:flex;flex-direction:column}
- .bento{flex:1.02;min-height:0}
- .tile{min-height:0;overflow:hidden}
- .bottom{flex:1.08;min-height:0;gap:clamp(12px,1.2vw,22px);grid-template-columns:1.25fr 1fr}
- .bottom .panel{min-height:0;overflow:hidden;padding:clamp(12px,1.2vw,18px);display:flex;flex-direction:column}
- .bottom .panel .cap{margin-bottom:8px;font-size:.75rem}
- .disc{flex:none;padding:0;font-size:.72rem}
- .tile .px{font-size:2rem}.tile.hero .px{font-size:3rem}
- .tile .nm{font-size:.95rem}.tile .ch{font-size:.85rem}
- .tile svg{height:40%}.tile.hero svg{height:60%}
- .week>#week{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
- .week .it{padding:0 0 0 15px}
- .week .d{font-size:.72rem;line-height:1.2}
- .week .t{font-size:.88rem;line-height:1.25;margin:1px 0 3px}
- .week .tags{margin-top:2px;gap:4px}
- .week .tag{font-size:.66rem;padding:1px 7px}
- .cal{flex:1;min-height:0;grid-template-columns:64px repeat(12,1fr);grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);font-size:.74rem;gap:2.5px}
- .cal .c{height:100%;min-height:12px}
- .leg{margin-top:6px;font-size:.7rem}
- .panel h4{font-size:1.1rem}
+$('footer').textContent='Cập nhật · '+new Date(data.updatedAt).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})+' (GMT+7)'
+}prices(snapshot);
+if(location.protocol.startsWith('http'))fetch('prices.json',{cache:'no-store'}).then(r=>r.json()).then(prices).catch(()=>prices(snapshot));
+for(const [title,url] of [["Si\u00eau IPO Anthropic h\u00fat ti\u1ec1n \u2014 BTC th\u1ee7ng n\u1ec1n $64K (H1)", "https://www.tiktok.com/@wayturtles/video/7709768257372261652"], ["ETF Ph\u1ed1 Wall x\u1ea3 $240M \u00b7 MSTR -3.55% \u2014 N\u1ec1n $64K \u0111\u00e3 g\u00e3y", "https://www.tiktok.com/@wayturtles/video/7709728229594058005"], ["C\u1eadp nh\u1eadt V\u00e0ng (GC=F) ng\u00e0y 17/11 \u00b7 Khung H1", "https://www.tiktok.com/@wayturtles/video/7708966808048454964"]]){
+const a=document.createElement('a');a.className='video';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title;const icon=document.createElement('span');icon.textContent='↗';a.append(icon);$('#clips').append(a)
 }
-/* MOBILE */
-@media(max-width:980px){
- .app{grid-template-columns:1fr;padding:14px;gap:14px}
- .left{position:static}
- .right{display:contents}
- .left{order:1}.bento{order:2}.bottom{order:3}.disc{order:4}
- .bottom{grid-template-columns:1fr;gap:14px}
- .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
- .tile.hero{grid-column:span 2;grid-row:auto;min-height:190px}
- .tile.hero svg{height:70px}
- .cta{grid-template-columns:1fr}
- .ev.big .thumb{width:110px}
- h2{font-size:24px}
-}
-</style>
-</head>
-<body>
-<div class="app">
+</script><script src="flight.js?v=5"></script></html>
 
- <!-- ============ LEFT (Nông sản CBOT · Sự kiện · Mùa vụ) ============ -->
- <main class="right">
-  <section class="bento" id="bento"></section>
-  <section class="bottom">
-   <div class="panel week"><h4 style="margin-bottom:10px">Sự kiện sắp tới</h4><div id="week"></div></div>
-   <div class="panel"><h4>Lịch mùa vụ</h4><p class="cap">Mùa gieo trồng & thu hoạch chính</p><div class="cal" id="cal"></div>
-    <div class="leg"><span><i style="background:#3ddc84"></i>Gieo trồng</span><span><i style="background:#e8b84a"></i>Thu hoạch</span><span><i style="outline:1.5px solid #fff"></i>Tháng hiện tại</span></div></div>
-  </section>
-  <p class="disc">Thông tin mang tính góc nhìn cá nhân, không phải khuyến nghị đầu tư. Giao dịch phái sinh hàng hóa có rủi ro cao.</p>
- </main>
 
- <!-- ============ RIGHT (Góc nhìn liên thị trường) ============ -->
- <aside class="panel left">
-  <div class="topbar">
-   <div class="logo"><span class="bb-pair"><img class="bb-ic bull" src="bull.jpg" alt="Bull"><span class="zap">⚡</span><img class="bb-ic bear" src="bear.jpg" alt="Bear"></span><span class="brand">GRAINDESK</span></div>
-   <a class="pill" id="ttTop" target="_blank">♪ Follow TikTok</a>
-  </div>
-  <h2>Góc nhìn liên thị trường</h2>
-  <p class="sub">Video phân tích Vàng, Crypto & thị trường tài chính mới nhất</p>
-  <div class="feed" id="feed"></div>
- </aside>
-</div>
-
-<script>
-/* ================================================================
-   📝 CHỈ CẦN SỬA PHẦN DỮ LIỆU DƯỚI ĐÂY
-   ================================================================ */
-const TIKTOK = "https://www.tiktok.com/@wayturtles";
-const EMAIL_NHAN = "email_cua_ban@gmail.com";   // email nhận danh sách đăng ký (FormSubmit – miễn phí)
-const SHEET_ID = ""; // Dán ID Google Sheets vào đây để tự động cập nhật tin sự kiện & lịch tuần
-
-// Cơ chế nối "Sự kiện sắp tới" <-> "Góc nhìn sự kiện"
-// Khi một sự kiện chưa có link video cụ thể (chứa "/video/"), thẻ sẽ ở trạng thái "Đang cập nhật nhận định".
-// Ngay khi bạn dán link video TikTok của sự kiện đó vào (hoặc điền trên Google Sheets), thẻ sẽ bật nhãn BULL/BEAR + lấy ảnh bìa TikTok thật!
-const EVENT_VIDEOS = {
- NOPA:    {focus:"dau", impact:"down", video:"https://www.tiktok.com/@wayturtles/video/7708261884595686677", points:["Gãy trendline tăng từ 27/06 — nhịp hồi quanh EMA9/WMA45","Ưu tiên chờ suy yếu bán; hoặc nương hồi mua (mạo hiểm)"]},
- INSPECT: {focus:"dau", impact:"down", video:"https://www.tiktok.com/@wayturtles/video/7708261884595686677", points:["Gãy trendline tăng từ 27/06 — nhịp hồi quanh EMA9/WMA45","Ưu tiên chờ suy yếu bán; hoặc nương hồi mua (mạo hiểm)"]},
- CROP:    {focus:"ngo", impact:"up",   video:"https://www.tiktok.com/@wayturtles/video/7708639504747334932", points:["Giờ tin 23h trung vị 0.53% (đỉnh 0.89%) — sáng nay nén 0.50%","H4 dừng vùng quan sát quanh 445, tương quan ô tím ngược"]},
- EIA:     {focus:"ngo", impact:"up",   video:"", points:[]},
- EXPORT:  {focus:"dau", impact:"up",   video:"", points:[]},
- COT:     {focus:"mi",  impact:"down", video:"", points:[]},
- WASDE:   {focus:"dau", impact:"up",   video:"", points:[]},
-};
-
-const FALLBACK_IMG={
- dau:"https://images.unsplash.com/photo-1599940824399-b87987ceb72a?w=400",
- ngo:"https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400",
- mi:"https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400",
- dvu:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400",
- xau:"https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400",
- btc:"https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=400"
-};
-
-// Danh sách "Góc nhìn liên thị trường" (mới nhất theo thời gian lên đầu)
-const INTERMARKET_VIDEOS = [
- {
-  key:"btc-ipo-1911",
-  tag:"btc",
-  tagName:"Crypto · BTC",
-  impact:"down",
-  timeStr:"19/11/2026 · Mới nhất",
-  title:"Siêu IPO Anthropic hút tiền — BTC thủng nền $64K (H1)",
-  points:["ETF rút ròng -$239.9M, phá nền $64K với volume >2.5x","Hồi yếu dưới trần $63.3K — phe mua chưa lấy lại kiểm soát"],
-  video:"https://www.tiktok.com/@wayturtles/video/7709768257372261652",
-  hasVideo:true,
-  img:FALLBACK_IMG.btc,
-  views:"🎬 Mới đăng"
- },
- {
-  key:"btc-etf-1911",
-  tag:"btc",
-  tagName:"Crypto · BTC",
-  impact:"down",
-  timeStr:"19/11/2026",
-  title:"ETF Phố Wall xả $240M · MSTR -3.55% — Nền $64K đã gãy",
-  points:["Chuỗi nến H1 tối 18/11 xuyên thủng $64K bằng dòng tiền xả thật","Rút chân $62,063 nhưng 2 lần bị chặn tại $63,300 · Vol tụt mạnh"],
-  video:"https://www.tiktok.com/@wayturtles/video/7709728229594058005",
-  hasVideo:true,
-  img:FALLBACK_IMG.btc,
-  views:"🎬 Đã có video"
- },
- {
-  key:"xau-1711",
-  tag:"xau",
-  tagName:"Vàng · XAU",
-  impact:"wait",
-  timeStr:"17/11/2026",
-  title:"Cập nhật Vàng (GC=F) ngày 17/11 · Khung H1",
-  points:["Đang trong nhịp hồi tăng giá của xu hướng giảm (hộp tím)","Chưa phải vùng bán tiềm năng — chờ phản ứng rõ hơn"],
-  video:"https://www.tiktok.com/@wayturtles/video/7708966808048454964",
-  hasVideo:true,
-  img:FALLBACK_IMG.xau,
-  views:"🎬 Đã có video"
- }
-];
-
-// Ô giá: data = chuỗi giá gần đây để vẽ biểu đồ
-const PRICES = [
- {name:"Ngô",code:"ZC",price:"446.00",unit:"¢/giạ",ch:+0.79,intraday:[446.5,446.75,446.5,447,447.5,447.75,446.25,446.5,447.5,448,447.25,446,449.75,448,446.5,446,445.5,445.75,446]},
- {name:"Lúa mì",code:"ZW",price:"593.50",unit:"¢/giạ",ch:+1.58,intraday:[591,591.5,592.5,593.75,594.5,595.25,594,595.5,594.5,595.75,594.75,590.75,595.75,598.5,597,595,594,593,591.5,593.5]},
- {name:"Đậu tương",code:"ZS",price:"1232.75",unit:"¢/giạ",ch:+1.13,intraday:[1229.5,1231,1230.25,1232,1233,1233.75,1234.75,1236.75,1235.75,1232,1239.5,1240.25,1234.25,1232.25,1230.25,1232.5,1233.5,1231.25,1232.75]},
- {name:"Dầu đậu tương",code:"ZL",price:"63.73",unit:"¢/pound",ch:+0.49,intraday:[63.63,63.67,63.7,63.85,63.95,63.91,63.96,64.13,64.05,63.85,64.07,63.78,63.97,63.79,63.7,63.74,63.79,63.73]},
- {name:"Khô đậu tương",code:"ZM",price:"330.20",unit:"$/tấn thiếu",ch:+1.48,intraday:[326,326.4,326,326.6,328.6,328.8,329.3,329.6,328.3,328,331.6,330.5,329,329.8,329.7,329.9,330.2]},
-];
-
-const WEEK = [
- {d:"Thứ 2 · 22:00",t:"USDA Crop Progress",tags:["ngo","dau"]},
- {d:"Thứ 4 · 21:30",t:"EIA Ethanol",tags:["ngo"]},
- {d:"Thứ 5 · 19:30",t:"Export Sales",tags:["ngo","dau","mi"]},
- {d:"Thứ 6 · 02:30",t:"COT Report (CFTC)",tags:["ngo","dau","mi","dvu"]},
-];
-
-// p = gieo trồng, h = thu hoạch, . = trống (12 ký tự cho T1→T12)
-const SEASON = [
- ["Ngô Mỹ","...pp...hhh."],["Đậu tương Mỹ","....pp..hhh."],["Lúa mì Mỹ","hh...hh.pp.."],
- ["Đậu Brazil","hhh......ppp"],["Ngô Brazil","pp...hhh...."],["Đậu Argentina","...hh.....pp"]];
-/* ================================================================ */
-
-const TAGN={ngo:"Ngô",dau:"Đậu tương",mi:"Lúa mì",dvu:"Dầu/Khô đậu"};
-document.getElementById("ttTop").href=TIKTOK;
-
-const OEMBED_CACHE={};
-function enrichTikTok(url,cb){
- if(!url||!url.includes("/video/")||OEMBED_CACHE[url]){if(OEMBED_CACHE[url])cb(OEMBED_CACHE[url]);return;}
- fetch("https://www.tiktok.com/oembed?url="+encodeURIComponent(url)).then(r=>r.ok?r.json():null).then(j=>{
-  if(j){OEMBED_CACHE[url]=j;cb(j)}
- }).catch(()=>{});
-}
-
-function renderEvents(list){
- document.getElementById("feed").innerHTML=list.map((e,i)=>{
-  const st=e.hasVideo?(e.impact=='down'?'bear':'bull'):'wait';
-  const badge=e.hasVideo
-   ?(e.impact=='wait'
-    ?`<span class="imp wait">⏳ CHỜ XÁC NHẬN</span>`
-    :`<span class="imp ${e.impact}"><img src="${e.impact=='up'?'bull.jpg':'bear.jpg'}" alt="">${e.impact=='up'?'BULL · DỰ BÁO TĂNG ▲':'BEAR · DỰ BÁO GIẢM ▼'}</span>`)
-   :`<span class="imp wait">⏳ CHỜ VIDEO NHẬN ĐỊNH</span>`;
-  return `<a class="ev ${i==0?'big '+st:''}" id="evcard-${e.key||i}" href="${e.video||TIKTOK}" target="_blank" rel="noopener noreferrer">
-   <div class="thumb" id="thumb-${e.key||i}" style="background-image:url('${e.img}')"><span class="play">▶</span><span class="views mono">${e.views}</span></div>
-   <div class="body">
-    <div class="row"><span class="tag t-${e.tag}">${e.tagName||TAGN[e.tag]||e.tag}</span>${badge}</div>
-    ${e.timeStr?`<div class="ev-time mono">⏰ ${e.timeStr}</div>`:''}
-    <h3>${e.title}</h3><ul>${e.points.filter(Boolean).map(p=>`<li>${p}</li>`).join("")}</ul>
-    <span class="more">${e.hasVideo?'▶ Xem video dự báo & phân tích chart trên TikTok →':'♪ Follow @wayturtles để xem nhận định ngay khi lên sóng →'}</span>
-   </div></a>`;
- }).join("");
- // Tự động lấy ảnh bìa & tiêu đề thật từ link video TikTok nếu có
- list.forEach((e,i)=>{
-  if(e.video&&e.video.includes("/video/")){
-   enrichTikTok(e.video,meta=>{
-    const el=document.getElementById("thumb-"+(e.key||i));
-    if(el&&meta.thumbnail_url)el.style.backgroundImage=`url('${meta.thumbnail_url}')`;
-   });
-  }
- });
-}
-
-function spark(d,up,id){const w=200,h=60,mn=Math.min(...d),mx=Math.max(...d);
- const pts=d.map((v,i)=>[i*w/(d.length-1),h-4-(v-mn)/(mx-mn||1)*(h-8)]);
- const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
- const c=up?'#3ddc84':'#ff6b6b';
- return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
- <path d="${line} L${w} ${h} L0 ${h}Z" fill="url(#g${id})"/><path d="${line}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`}
-
-function demo1D(p){const end=parseFloat(p.price),start=end/(1+p.ch/100),n=48,a=[];
- for(let i=0;i<n;i++){const t=i/(n-1);a.push(start+(end-start)*t+Math.sin(i*1.7+end)*Math.abs(end-start)*0.35*(1-t*0.6))}return a}
-
-function renderPrices(list){
- const hero=list.reduce((a,b,i)=>Math.abs(b.ch)>Math.abs(list[a].ch)?i:a,0);
- document.getElementById("bento").innerHTML=[list[hero],...list.filter((_,i)=>i!=hero)].map((p,i)=>{const up=p.ch>=0;
-  const d=(p.intraday&&p.intraday.length>1)?p.intraday:demo1D(p);
-  return `<div class="tile ${i==0?'hero':''}">
-   <div class="nm"><span class="ttl"><b>${p.name}</b><em class="mono">${p.code} · CBOT</em></span><span class="tf mono">1D</span></div>
-   <div class="px mono">${p.price}<small>${p.unit}</small></div>
-   <span class="ch mono ${up?'up':'down'}" style="background:${up?'#3ddc8420':'#ff6b6b20'}">${up?'▲ +':'▼ '}${Number(p.ch).toFixed(2)}%</span>
-   ${spark(d,up,i)}
-   <div class="axis mono"><span>08:00</span><span>Mở cửa phiên CBOT</span><span>Hiện tại</span></div></div>`}).join("");
-}
-
-function etOffsetHours(d){
- // Tự động phát hiện giờ mùa hè Mỹ (EDT = UTC-4 -> lệch VN +11h) hay mùa đông (EST = UTC-5 -> lệch VN +12h)
- try{
-  const s=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'short'}).format(d);
-  return s.includes('EDT')?11:12;
- }catch{return 12;}
-}
-
-function autoUpcomingEvents(now=new Date()){
- // Lịch công bố chuẩn theo giờ New York (ET) -> tự động quy đổi sang giờ Việt Nam (UTC+7)
- // - USDA Export Inspections: Thứ 2 · 11:00 ET
- // - USDA Crop Progress: Thứ 2 · 16:00 ET (chỉ phát hành tháng 4–11)
- // - EIA Ethanol Production: Thứ 4 · 10:30 ET
- // - USDA Weekly Export Sales: Thứ 5 · 08:30 ET
- // - CFTC COT Report: Thứ 6 · 15:30 ET
- // - USDA WASDE: Ngày 10 hàng tháng · 12:00 ET (nếu rơi cuối tuần tự dời sang Thứ 2)
- // - NOPA Crush: Ngày 15 hàng tháng · 12:00 ET (nếu rơi cuối tuần tự dời sang Thứ 2)
- const weekly=[
-  {key:"INSPECT",dow:1,h:11,m:0,t:"USDA Export Inspections (Giao hàng xuất khẩu)",tags:["ngo","dau","mi"]},
-  {key:"CROP",dow:1,h:16,m:0,season:[3,10],t:"USDA Crop Progress (Tiến độ mùa vụ Mỹ)",tags:["ngo","dau","mi"]},
-  {key:"EIA",dow:3,h:10,m:30,t:"EIA Ethanol Report (Sản lượng & tồn kho Ethanol)",tags:["ngo","dvu"]},
-  {key:"EXPORT",dow:4,h:8,m:30,t:"USDA Weekly Export Sales (Doanh số xuất khẩu)",tags:["ngo","dau","mi","dvu"]},
-  {key:"COT",dow:5,h:15,m:30,t:"CFTC COT Report (Vị thế quỹ đầu cơ Managed Money)",tags:["ngo","dau","mi","dvu"]},
- ];
- const monthly=[
-  {key:"WASDE",dom:10,h:12,m:0,t:"Báo cáo Cung – Cầu Thế giới USDA WASDE",tags:["ngo","dau","mi","dvu"]},
-  {key:"NOPA",dom:15,h:12,m:0,t:"NOPA Crush Report (Sản lượng ép dầu đậu tương Mỹ)",tags:["dau","dvu"]},
- ];
- const list=[];
- for(let i=-2;i<=35;i++){
-  const d=new Date(now.getTime()+i*86400000);
-  const dow=d.getDay(),mon=d.getMonth(),dom=d.getDate();
-  for(const r of weekly){
-   if(dow===r.dow && (!r.season || (mon>=r.season[0]&&mon<=r.season[1]))){
-    const evTime=new Date(d.getFullYear(),mon,dom,r.h+etOffsetHours(d),r.m,0);
-    if(evTime>now)list.push({key:r.key,dt:evTime,t:r.t,tags:r.tags});
-   }
-  }
-  for(const r of monthly){
-   if(dom===r.dom){
-    const shift=dow===6?2:(dow===0?1:0); // Thứ 7 -> +2 ngày (Thứ 2), Chủ Nhật -> +1 ngày (Thứ 2)
-    const target=new Date(d.getFullYear(),mon,dom+shift);
-    const evTime=new Date(target.getFullYear(),target.getMonth(),target.getDate(),r.h+etOffsetHours(target),r.m,0);
-    if(evTime>now)list.push({key:r.key,dt:evTime,t:r.t,tags:r.tags});
-   }
-  }
- }
- list.sort((a,b)=>a.dt-b.dt);
- const thu=["Chủ Nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"];
- const pad=n=>String(n).padStart(2,"0");
- return list.slice(0,4).map(x=>{
-  const dt=x.dt;
-  const diffH=Math.max(1,Math.round((dt-now)/3600000));
-  const cd=diffH<24?`còn ${diffH} giờ`:`còn ${Math.ceil(diffH/24)} ngày`;
-  const dStr=`${thu[dt.getDay()]} · ${pad(dt.getDate())}/${pad(dt.getMonth()+1)}/${dt.getFullYear()} · ${pad(dt.getHours())}:${pad(dt.getMinutes())} (${cd})`;
-  return {key:x.key,d:dStr,cd,t:x.t,tags:x.tags};
- });
-}
-
-function buildLinkedFeed(upcoming){
- // Nối 3 sự kiện sắp tới gần nhất sang cột "Góc nhìn sự kiện" (mỗi sự kiện hiển thị 1 mặt hàng tâm điểm)
- return upcoming.slice(0,3).map(u=>{
-  const cfg=EVENT_VIDEOS[u.key]||{};
-  const mainTag=cfg.focus||u.tags[0]||"ngo";
-  const hasVideo=Boolean(cfg.video&&cfg.video.trim());
-  const defaultPts=hasVideo
-   ?["Xem kịch bản dự báo biến động giá & phân tích đồ thị chi tiết trên video TikTok"]
-   :[`Dự báo tác động lên giá ${TAGN[mainTag]} & phân tích chart sẽ lên sóng trước giờ ra tin`,`Theo dõi kênh @wayturtles để cập nhật kịch bản giao dịch`];
-  return {
-   key:u.key,
-   tag:mainTag,
-   tagName:TAGN[mainTag]||mainTag,
-   impact:cfg.impact||"up",
-   title:cfg.title||u.t,
-   timeStr:u.d,
-   points:(cfg.points&&cfg.points.length)?cfg.points:defaultPts,
-   video:hasVideo?cfg.video:TIKTOK,
-   hasVideo,
-   img:cfg.img||FALLBACK_IMG[mainTag],
-   views:hasVideo?"🎬 Đã có video":"⏳ Chờ lên sóng"
-  };
- });
-}
-
- function renderWeek(list){
- document.getElementById("week").innerHTML=list.map((w,i)=>{
-  const cfg=EVENT_VIDEOS[w.key]||{};
-  const focusTag=cfg.focus||w.tags[0]||"ngo";
-  const hasV=Boolean(cfg.video&&cfg.video.trim());
-  const st=hasV?(cfg.impact=='down'?'st-down':'st-up'):'st-wait';
-  const badge=hasV
-   ?`<a class="vlink" href="${cfg.video}" target="_blank" rel="noopener noreferrer">▶ Xem video góc nhìn</a>`
-   :`<a class="vlink wait" href="${TIKTOK}" target="_blank" rel="noopener noreferrer">⏳ Sắp có video</a>`;
-  return `<div class="it ${st} ${i==0?'first':''}"><div class="d mono">${w.d}</div><div class="t">${w.t}</div>
-   <div class="tags"><span class="tag t-${focusTag}">${TAGN[focusTag]||focusTag}</span>${badge}</div></div>`;
- }).join("");
-}
-
-function syncAll(){
- const up=autoUpcomingEvents();
- renderWeek(up);
- renderEvents(INTERMARKET_VIDEOS);
-}
-
-// Khởi tạo bằng dữ liệu tự động thời gian thực (tự đồng bộ 2 cột)
-renderPrices(PRICES);syncAll();
-setInterval(syncAll,60000);
-
-// 1) Tự động nạp giá từ prices.json (do GitHub Actions cập nhật)
-fetch("prices.json?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.prices&&j.prices.length)renderPrices(j.prices)}).catch(()=>{});
-
-// 2) Tự động nạp Góc nhìn sự kiện & Sự kiện tuần từ Google Sheets
-function loadSheet(tab,cb){
- if(!SHEET_ID)return;
- fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tab)}`)
-  .then(r=>r.text()).then(t=>{
-   const rows=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)).table.rows;
-   cb(rows.map(r=>(r.c||[]).map(c=>c&&c.v!=null?String(c.v).trim():"")));
-  }).catch(()=>{});
-}
-loadSheet("events",rows=>{
- let changed=false;
- rows.filter(r=>r[0]&&r[0].toLowerCase()!="key"&&r[0].toLowerCase()!="tag").forEach(r=>{
-  const k=r[0].toUpperCase();
-  if(EVENT_VIDEOS[k]){
-   if(r[1])EVENT_VIDEOS[k].impact=r[1].toLowerCase();
-   if(r[2])EVENT_VIDEOS[k].video=r[2];
-   const pts=[r[3],r[4]].filter(Boolean);
-   if(pts.length)EVENT_VIDEOS[k].points=pts;
-   if(r[5])EVENT_VIDEOS[k].img=r[5];
-   changed=true;
-  }
- });
- if(changed)syncAll();
-});
-
-const now=new Date().getMonth();
-let s='<span></span>'+[...Array(12)].map((_,i)=>`<span class="m">T${i+1}</span>`).join("");
-SEASON.forEach(([n,r])=>{s+=`<span>${n}</span>`+[...r].map((c,i)=>`<span class="c ${c=='p'?'p':c=='h'?'h':''} ${i==now?'now':''}"></span>`).join("")});
-document.getElementById("cal").innerHTML=s;
-</script>
-</body>
-</html>
