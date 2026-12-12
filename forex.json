@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T04:18:58Z",
+  "updatedAt": "2026-12-12T06:06:43Z",
   "missing": [],
   "events": [
     {
@@ -11,6 +11,7 @@
       "url": "https://fred.stlouisfed.org/release?rid=46",
       "forecast": "",
       "previous": "0.3%",
+      "impact": null,
       "tentative": false,
       "period": "11/2026",
       "resultUrl": "https://fred.stlouisfed.org/series/PPIFIS"
@@ -24,6 +25,7 @@
       "url": "https://fred.stlouisfed.org/release?rid=9",
       "forecast": "",
       "previous": "0.2%",
+      "impact": null,
       "tentative": false,
       "period": "11/2026",
       "resultUrl": "https://fred.stlouisfed.org/series/RSAFS"
@@ -37,6 +39,7 @@
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
       "previous": "193K",
+      "impact": null,
       "tentative": false,
       "period": "12/12/2026",
       "resultUrl": "https://fred.stlouisfed.org/series/ICSA"
@@ -50,6 +53,7 @@
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
       "previous": "0.3%",
+      "impact": null,
       "tentative": false,
       "period": "11/2026",
       "resultUrl": "https://fred.stlouisfed.org/series/PCEPI"
@@ -63,6 +67,7 @@
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
       "previous": "0.3%",
+      "impact": null,
       "tentative": false,
       "period": "11/2026",
       "resultUrl": "https://fred.stlouisfed.org/series/PCEPILFE"
@@ -76,6 +81,7 @@
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
       "previous": "",
+      "impact": null,
       "tentative": false
     },
     {
@@ -87,6 +93,7 @@
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
       "previous": "",
+      "impact": null,
       "tentative": false,
       "period": "19/12/2026"
     },
@@ -99,6 +106,7 @@
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
       "previous": "",
+      "impact": null,
       "tentative": false,
       "period": "26/12/2026"
     }
