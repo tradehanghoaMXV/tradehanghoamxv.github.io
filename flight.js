@@ -8,6 +8,11 @@ let draw,resize;
 let seed=772;
 const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const dust=Array.from({length:3200},()=>[random()*3-1.5,random()*2-1,random()*2.65-.2,random()]);
+function orbit(blue){
+ const phase=(blue?.19:2.31)+.026*clock;
+ const u=Math.cos(phase),v=Math.sin(phase);
+ return blue?[1.54*u,.27+.38*v,1.53*v]:[1.94*u,.08+.87*v,1.83*v]
+}
 function framing(){
  const m=small(),aspect=innerWidth/innerHeight;
  const gold=m?[.819,.154,Math.min(.057,.085*aspect)]:[.849,.17,Math.min(.095,.057*aspect)];
@@ -70,16 +75,13 @@ if(gl){
  if(blue<.5){float shadow=smoothstep(.005,.025,abs(N.y+.42*N.z-.09));c*=.6+.4*shadow;}
  gl_FragColor=vec4(c,1.);}`}));
  group.add(sphere);
- let moon;
- if(blue){
-  moon=new THREE.Mesh(new THREE.SphereGeometry(.134,40,24),new THREE.ShaderMaterial({
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(.134,40,24),new THREE.ShaderMaterial({
    uniforms,vertexShader:vs,fragmentShader:`
-   varying vec3 v;uniform sampler2D tex;
-   void main(){vec3 normal=normalize(v);float l=max(0.,dot(normal,normalize(vec3(.75,.8,.26))));
+   varying vec3 v;uniform sampler2D tex;uniform float blue;
+   void main(){vec3 normal=normalize(v);float l=max(0.,dot(normal,normalize(vec3(mix(-.75,.75,blue),.8,.26))));
    float rock=.68+.26*texture2D(tex,normal.xy*.11).r;
-   gl_FragColor=vec4(vec3(.042,.071,.126)+vec3(.76,.88,1.)*rock*pow(l,.7),1.);}`}));
-  group.add(moon);
- }
+   gl_FragColor=vec4(vec3(.042,.071,.126)+mix(vec3(1.,.83,.62),vec3(.76,.88,1.),blue)*rock*pow(l,.7),1.);}`}));
+ group.add(moon);
  if(!blue){
  const ring=new THREE.Mesh(new THREE.RingGeometry(1.23,2.05,240),new THREE.ShaderMaterial({uniforms,side:THREE.DoubleSide,transparent:true,depthWrite:false,vertexShader:vs,fragmentShader:`
  varying vec3 v;void main(){float r=length(v.xy);
@@ -131,10 +133,7 @@ if(gl){
  const depth=1/Math.max(.0001,r*H);
  group.position.set((x-.5)*W*depth,(.5-y)*H*depth,camera.position.z-depth);
  group.quaternion.identity();group.rotateZ(i?.14:.28);
- if(moon){
-  const phase=.19+.026*clock;
-  moon.position.set(1.54*Math.cos(phase),.27+.38*Math.sin(phase),1.53*Math.sin(phase))
- }
+ moon.position.set(...orbit(i));
  });
  flight.center.value.set(cx-.5,.5-cy);
  flight.speed.value=speed;flight.travel.value=travel;flight.fade.value=smooth(p*3);
@@ -153,9 +152,12 @@ if(gl){
  ctx.save();ctx.translate(x*w,y*h);ctx.rotate(-.32);ctx.scale(r*h,r*h);
  const g=ctx.createRadialGradient(i?.7:-.7,-.65,0,0,0,1.22);
  [i?'#ddffff':'#fff7df',i?'#229fdb':'#d89953','#0a0d24','#010212'].forEach((c,j)=>g.addColorStop(j/3,c));
+ const [mx,my,mz]=orbit(i);
+ const satellite=()=>{ctx.fillStyle=i?'#9dbbd7':'#e1bd91';ctx.beginPath();ctx.arc(mx,-my,.134,0,Math.PI*2);ctx.fill()};
+ if(mz<0)satellite();
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill();
  if(!i){ctx.strokeStyle='#ffdb9977';ctx.lineWidth=.10;ctx.beginPath();ctx.ellipse(0,0,1.73,.45,0,-.5,Math.PI+.5);ctx.stroke()}
- if(i){ctx.fillStyle='#9dbbd7';ctx.beginPath();ctx.arc(1.47*Math.cos(.43+.026*clock),.1,.13,0,Math.PI*2);ctx.fill()}
+ if(mz>=0)satellite()
  ctx.restore()})
  }
 }

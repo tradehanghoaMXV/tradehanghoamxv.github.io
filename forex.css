@@ -67,8 +67,8 @@
 .fx-event:has(.High){background:linear-gradient(90deg,#fa384315,transparent);box-shadow:inset 2px 0 #ff5966}
 .fx-duel{display:inline-flex;align-items:center;gap:.04em;font-size:clamp(29px,min(3.3vw,5.6vh),48px);mix-blend-mode:screen}
 .fx-duel::before,.fx-duel::after{content:'';width:1em;height:1em;background:center/contain no-repeat;mix-blend-mode:screen}
-.fx-duel::before{background-image:url(bull.jpg)}
-.fx-duel::after{background-image:url(bear.jpg)}
+.fx-duel::before{background-image:url(bull.jpg);filter:url(#bull-cut) drop-shadow(0 0 1px #00ff8c) drop-shadow(-2px 0 5px #00ff868c)}
+.fx-duel::after{background-image:url(bear.jpg);filter:url(#bear-cut) drop-shadow(0 0 1px #ff3022) drop-shadow(2px 0 5px #ff231aac)}
 @media(max-width:920px){
  .fx-top{display:flex;max-width:none;gap:5px}
  #fx-help{font-size:11px}
