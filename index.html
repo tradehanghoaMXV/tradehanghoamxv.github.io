@@ -29,7 +29,7 @@ article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}
 .hero{top:27%}h1,h2{font-family:Space,"Segoe UI",sans-serif;font-weight:550;letter-spacing:-.055em}h1{font-family:"Saira Stencil One",sans-serif;text-transform:uppercase;letter-spacing:normal;font-weight:400;font-size:min(8.1vw,13vh);line-height:1.23}em{font-style:normal;font-weight:400;color:#ffdda6}
 .star{margin-bottom:1.4vh}
 @media(max-width:700px){nav a:first-child{display:block}h1{font-size:min(15vw,9vh);line-height:1.16}.sky{background-position:69% center}.hero{top:26%}.star{font-size:16px}}
-</style><link rel="stylesheet" href="flight.css?v=6"><link rel="stylesheet" href="forex.css?v=2">
+</style><link rel="stylesheet" href="flight.css?v=6"><link rel="stylesheet" href="forex.css?v=3">
 <header><nav><a href="#home">Trang chủ</a><a href="#forex">Tin Forex</a><a href="#video">Góc nhìn</a></nav></header>
 <div class="sky"><canvas></canvas></div><canvas id="space" aria-hidden="true"></canvas>
 <main>
@@ -37,9 +37,17 @@ article{width:min(80%,1050px);max-height:76%;overflow:auto;scrollbar-width:thin}
 <div class="hero"><div class="star" aria-hidden="true">✦</div><h1>Vũ Trụ <em>Trading</em></h1></div>
 <a class="next" href="#forex"><i class="mouse"></i>Cuộn để khám phá</a></section>
 <section id="forex"><article class="forex" aria-labelledby="fx-title">
-<div class="fx-top"><h2 id="fx-title">Tin Forex</h2></div>
+<div class="fx-top"><h2 id="fx-title">Tin Forex</h2>
+<button id="fx-help" popovertarget="fx-guide">Tác động USD ⓘ</button>
+<div id="fx-guide" popover>
+<button popovertarget="fx-guide" popovertargetaction="hide" aria-label="Đóng">×</button>
+<strong>Tác động dự kiến lên USD</strong>
+<div id="fx-samples"></div>
+<p>Forex Factory xếp hạng khả năng gây biến động, không dự báo USD tăng hay giảm.</p>
+<p>“Chưa rõ” nghĩa là lịch chưa có xếp hạng cho lần công bố này.</p>
+</div></div>
 <div class="fx-tools"><div id="fx-next"></div><button id="fx-calendar" type="button" title="Tải lịch các tin sắp tới (.ics)">＋ Lưu lịch</button></div>
-<div class="fx-head fx-grid"><span>Thời gian</span><span>Sự kiện Mỹ</span><span>Dự báo</span><span>Kỳ trước</span></div>
+<div class="fx-head fx-grid"><span>Thời gian</span><span>Sự kiện Mỹ</span><span class="fx-level">Tác động USD</span><span>Dự báo</span><span>Kỳ trước</span></div>
 <div id="fx-events" aria-live="polite"></div>
 <div class="fx-pager"><div id="fx-nav"><button type="button" id="fx-prev" aria-label="Xem các tin gần hơn">←</button><span id="fx-count"></span><button type="button" id="fx-more" aria-label="Xem thêm tin sắp tới">→</button></div></div>
 
@@ -53,6 +61,6 @@ const initialCalendar={"updatedAt":"2026-12-12T04:15:20Z","missing":[],"events":
 for(const [title,url] of [["Si\u00eau IPO Anthropic h\u00fat ti\u1ec1n \u2014 BTC th\u1ee7ng n\u1ec1n $64K (H1)", "https://www.tiktok.com/@wayturtles/video/7709768257372261652"], ["ETF Ph\u1ed1 Wall x\u1ea3 $240M \u00b7 MSTR -3.55% \u2014 N\u1ec1n $64K \u0111\u00e3 g\u00e3y", "https://www.tiktok.com/@wayturtles/video/7709728229594058005"], ["C\u1eadp nh\u1eadt V\u00e0ng (GC=F) ng\u00e0y 17/11 \u00b7 Khung H1", "https://www.tiktok.com/@wayturtles/video/7708966808048454964"]]){
 const a=document.createElement('a');a.className='video';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=title;const icon=document.createElement('span');icon.textContent='↗';a.append(icon);$('#clips').append(a)
 }
-</script><script defer src="flight.js?v=7"></script><script defer src="forex.js?v=2"></script></html>
+</script><script defer src="flight.js?v=7"></script><script defer src="forex.js?v=3"></script></html>
 
 

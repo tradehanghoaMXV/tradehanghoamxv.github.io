@@ -49,3 +49,54 @@
 .fx-pager{justify-content:flex-end}
 #fx-next:not([data-warning=""])[data-warning]:after{content:attr(data-warning);font-size:11px;color:#ffc883}
 @media(max-width:920px){.fx-event{min-height:clamp(66px,9dvh,84px)}}
+.fx-top{justify-content:space-between;max-width:86%}
+#fx-help{font-size:13px;color:#c9d5eb;border:0;padding:6px 0}
+#fx-guide{margin:auto;width:min(390px,90vw);padding:23px;background:#0a1227;color:#fff;border:1px solid #48516b;border-radius:18px;font-size:15px;line-height:1.5}
+#fx-guide::backdrop{background:#01051199}
+#fx-guide button{float:right;padding:0 7px}
+#fx-guide p{font-size:14px;color:#cad5ed;margin:12px 0 0}
+#fx-samples{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.fx-grid{grid-template-columns:14% 42% 18% 13% 13%}
+.fx-grid>.fx-level{text-align:center}
+.fx-impact{display:inline-flex;align-items:center;justify-self:center;gap:7px;font-size:clamp(12px,1vw,15px);color:#afbdd4;white-space:nowrap}
+.fx-impact:not(.High):before{content:'';width:7px;height:7px;border-radius:50%;border:1px solid currentColor}
+.fx-impact.Medium{color:#ffae60}
+.fx-impact.Low{color:#ffe37a}
+.fx-impact:is(.Medium,.Low):before{background:currentColor}
+.fx-impact.High{color:#ff797f;font-weight:700}
+.fx-event:has(.High){background:linear-gradient(90deg,#fa384315,transparent);box-shadow:inset 2px 0 #ff5966}
+.fx-duel{display:inline-flex;position:relative;align-items:center;font-size:clamp(27px,min(3vw,5vh),45px);mix-blend-mode:screen}
+.fx-duel i{width:1em;height:1em;background:center/contain no-repeat;mix-blend-mode:screen;animation:fx-strike 2.8s ease-in-out infinite}
+.fx-duel .bull{background-image:url(bull.jpg);--dir:1}
+.fx-duel .bear{background-image:url(bear.jpg);--dir:-1;animation-delay:90ms}
+.fx-duel:after{content:'';position:absolute;left:50%;top:34%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 8px 3px #ffbc61;animation:fx-hit 2.8s infinite;opacity:0}
+@keyframes fx-strike{
+ 0%,55%,100%{transform:none}
+ 16%{transform:translateX(calc(-.1em * var(--dir))) rotate(calc(-8deg * var(--dir)))}
+ 26%,29%{transform:translate(calc(.16em * var(--dir)),-.04em) rotate(calc(7deg * var(--dir)))}
+ 39%{transform:translateX(calc(-.05em * var(--dir)))}
+}
+@keyframes fx-hit{0%,26%,39%,100%{opacity:0}30%{opacity:1}}
+#forex[inert] .fx-duel :is(i),#forex[inert] .fx-duel:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.fx-duel i,.fx-duel:after{animation:none}}
+@media(max-width:920px){
+ .fx-top{display:flex;max-width:none;gap:5px}
+ #fx-help{font-size:11px}
+ .fx-grid{grid-template-columns:17% 46% 18% 19%}
+ .fx-level{display:none}
+ .fx-event>:not(.fx-impact){grid-row:1/3}
+ .fx-event>:nth-child(2){grid-row:1;align-self:end}
+ .fx-event>.fx-impact{grid-column:2;grid-row:2;justify-self:start;align-self:start;font-size:10px;gap:4px;margin-top:3px}
+ .fx-event .fx-duel{font-size:20px}
+ .fx-event .fx-impact:before{width:5px;height:5px}
+ .fx-event small{display:none}
+ .fx-event:has(.High){padding-block:5px}
+}
+@media(max-width:920px){
+ .fx-event time small{display:block}
+ #fx-help{background:#070f23eb;border:1px solid #ffffff36;padding:6px 8px}
+}
+.fx-top{justify-content:flex-start}
+#fx-help{background:#0a1326;border:1px solid #ffffff36;padding:6px 10px}
+.fx-duel i{mask-image:radial-gradient(ellipse,#000 55%,transparent 76%)}
+@media(max-width:480px){.fx-top h2{font-size:8.4vw}.fx-top{gap:10px}#fx-help{font-size:10px;padding:5px 6px}}

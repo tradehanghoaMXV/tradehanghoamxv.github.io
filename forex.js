@@ -12,6 +12,20 @@ function el(tag,text,cls){
 function link(text,url){
  const a=el('a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
 }
+function impact(level){
+ const labels={High:'Cao',Medium:'Trung bình',Low:'Thấp'};
+ const code=Object.hasOwn(labels,level)?level:'Unknown';
+ const badge=el('span',labels[code]||'Chưa rõ','fx-impact '+code);
+ badge.title=code==='Unknown'?'Chưa có xếp hạng cho lần công bố này':'Tác động dự kiến lên USD · Forex Factory';
+ if(code==='High'){
+  const duel=el('span','','fx-duel');
+  duel.setAttribute('aria-hidden','true');
+  duel.append(el('i','','bull'),el('i','','bear'));
+  badge.prepend(duel)
+ }
+ return badge
+}
+$('samples').append(...['High','Medium','Low'].map(impact));
 function draw(){
  const now=Date.now();
  events=state.events.filter(e=>Date.parse(e.at)>now).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
@@ -28,7 +42,7 @@ function draw(){
   desc.append(title,el('small',[e.group,e.period,e.tentative?'Giờ dự kiến':'',e.cached?'Lịch lưu':''].filter(Boolean).join(' · ')));
   const forecast=el('span',e.forecast||'—',e.forecast?'':'fx-empty');
   const prev=e.resultUrl&&e.previous?link(e.previous,e.resultUrl):el('span',e.previous||'—',e.previous?'':'fx-empty');
-  r.append(at,desc,forecast,prev);list.append(r)
+  r.append(at,desc,impact(e.impact),forecast,prev);list.append(r)
  }
  $('calendar').disabled=!events.length;
  $('nav').hidden=last===0;

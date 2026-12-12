@@ -136,16 +136,16 @@ def build(now,old):
             print('Unavailable:',key,str(exc));return key,None
     with ThreadPoolExecutor(3) as pool:raw=dict(pool.map(download,urls.items()))
     series={};events={};ok=set()
-    def put(k,dt,url,ref,src,estimate='',prior=''):
+    def put(k,dt,url,ref,src,estimate='',prior='',impact=None):
         day=dt.astimezone(ET).date()
         if not now<dt<=now+timedelta(days=28):return
         key=(k,day.isoformat())
         if key in events and src=='ff':
-            events[key].update(forecast=estimate,previous=prior)
+            events[key].update(forecast=estimate,previous=prior,impact=impact)
             if events[key]['source']=='fed':events[key]['at']=stamp(dt);events[key]['tentative']=False
             return
         events[key]=dict(id=k,at=stamp(dt),title=ITEMS[k][0],group=ITEMS[k][3],source=src,url=url,
-                         forecast=estimate,previous=prior,ref=str(ref or ''),tentative=src=='fed')
+                         forecast=estimate,previous=prior,impact=impact,ref=str(ref or ''),tentative=src=='fed')
     for src,blob in raw.items():
         if not blob or src=='ff':continue
         try:
@@ -168,7 +168,9 @@ def build(now,old):
                 events.pop((k,str(day)),None);continue
             dt=datetime.fromisoformat(row['date'])
             if not dt.tzinfo:continue
-            put(k,dt,FF,None,'ff',row.get('forecast') or '',row.get('previous') or '')
+            impact=row.get('impact')
+            put(k,dt,FF,None,'ff',row.get('forecast') or '',row.get('previous') or '',
+                impact if impact in ('High','Medium','Low') else None)
         ok.add('ff')
     except Exception as e:print('Weekly calendar unavailable:',e)
     if not events or len(ok.intersection({'bea','ff','10','46','9','50','fed'}))<2:raise RuntimeError('No usable schedule. Keeping last good version.')
@@ -179,7 +181,7 @@ def build(now,old):
         if key not in events and prev['source'] not in ok:
             events[key]=dict(prev,cached=True)
         if key in events and events[key]['at']==prev['at'] and 'ff' not in ok:
-            for field in ['forecast','previous']:
+            for field in ['forecast','previous','impact']:
                 if prev.get(field):events[key][field]=prev[field]
     for (k,day),event in events.items():
         d=date.fromisoformat(day);sid,kind=ITEMS[k][1:3]
