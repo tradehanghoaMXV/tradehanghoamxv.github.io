@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T06:41:47Z",
+  "updatedAt": "2026-12-15T02:42:40Z",
   "missing": [],
   "events": [
     {
@@ -9,7 +9,7 @@
       "group": "Lạm phát",
       "source": "46",
       "url": "https://fred.stlouisfed.org/release?rid=46",
-      "forecast": "-0.2%",
+      "forecast": "-0.1%",
       "previous": "0.3%",
       "impact": "High",
       "tentative": false,
