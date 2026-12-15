@@ -1,32 +1,7 @@
 {
-  "updatedAt": "2026-12-15T02:42:40Z",
+  "updatedAt": "2026-12-15T22:09:20Z",
   "missing": [],
   "events": [
-    {
-      "id": "ppi",
-      "at": "2026-12-15T13:30:00Z",
-      "title": "Giá sản xuất PPI · theo tháng",
-      "group": "Lạm phát",
-      "source": "46",
-      "url": "https://fred.stlouisfed.org/release?rid=46",
-      "forecast": "-0.1%",
-      "previous": "0.3%",
-      "impact": "High",
-      "tentative": false,
-      "period": "11/2026"
-    },
-    {
-      "id": "coreppi",
-      "at": "2026-12-15T13:30:00Z",
-      "title": "PPI lõi · theo tháng",
-      "group": "Lạm phát",
-      "source": "ff",
-      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "forecast": "0.2%",
-      "previous": "0.3%",
-      "impact": "High",
-      "tentative": false
-    },
     {
       "id": "sales",
       "at": "2026-12-16T13:30:00Z",
