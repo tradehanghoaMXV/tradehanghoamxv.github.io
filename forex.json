@@ -1,32 +1,7 @@
 {
-  "updatedAt": "2026-12-16T09:48:24Z",
+  "updatedAt": "2026-12-16T19:53:33Z",
   "missing": [],
   "events": [
-    {
-      "id": "sales",
-      "at": "2026-12-16T13:30:00Z",
-      "title": "Doanh số bán lẻ · theo tháng",
-      "group": "Tiêu dùng",
-      "source": "9",
-      "url": "https://fred.stlouisfed.org/release?rid=9",
-      "forecast": "0.0%",
-      "previous": "0.2%",
-      "impact": "High",
-      "tentative": false,
-      "period": "11/2026"
-    },
-    {
-      "id": "exauto",
-      "at": "2026-12-16T13:30:00Z",
-      "title": "Bán lẻ trừ ô tô · theo tháng",
-      "group": "Tiêu dùng",
-      "source": "ff",
-      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "forecast": "-0.1%",
-      "previous": "0.6%",
-      "impact": "High",
-      "tentative": false
-    },
     {
       "id": "pce",
       "at": "2026-12-23T13:30:00Z",
