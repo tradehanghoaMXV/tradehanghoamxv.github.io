@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:44:05Z",
+  "updatedAt": "2026-12-17T15:01:23Z",
   "missing": [],
   "events": [
     {
@@ -50,10 +50,11 @@
       "source": "180",
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
-      "previous": "",
+      "previous": "181K",
       "impact": null,
       "tentative": false,
-      "period": "19/12/2026"
+      "period": "19/12/2026",
+      "resultUrl": "https://fred.stlouisfed.org/series/ICSA"
     },
     {
       "id": "claims",
