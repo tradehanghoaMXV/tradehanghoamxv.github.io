@@ -1,6 +1,9 @@
 {
-  "updatedAt": "2026-12-18T19:42:34Z",
-  "missing": [],
+  "updatedAt": "2026-12-18T23:05:00Z",
+  "missing": [
+    "values0",
+    "values1"
+  ],
   "events": [
     {
       "id": "pce",
@@ -10,11 +13,10 @@
       "source": "bea",
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
-      "previous": "0.3%",
+      "previous": "",
       "impact": null,
       "tentative": false,
-      "period": "11/2026",
-      "resultUrl": "https://fred.stlouisfed.org/series/PCEPI"
+      "period": "11/2026"
     },
     {
       "id": "corepce",
@@ -24,11 +26,10 @@
       "source": "bea",
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
-      "previous": "0.3%",
+      "previous": "",
       "impact": null,
       "tentative": false,
-      "period": "11/2026",
-      "resultUrl": "https://fred.stlouisfed.org/series/PCEPILFE"
+      "period": "11/2026"
     },
     {
       "id": "gdp",
@@ -50,11 +51,10 @@
       "source": "180",
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
-      "previous": "181K",
+      "previous": "",
       "impact": null,
       "tentative": false,
-      "period": "19/12/2026",
-      "resultUrl": "https://fred.stlouisfed.org/series/ICSA"
+      "period": "19/12/2026"
     },
     {
       "id": "claims",
