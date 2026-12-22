@@ -1,9 +1,6 @@
 {
-  "updatedAt": "2026-12-21T19:24:33Z",
-  "missing": [
-    "values0",
-    "values1"
-  ],
+  "updatedAt": "2026-12-22T01:50:31Z",
+  "missing": [],
   "events": [
     {
       "id": "pce",
@@ -13,10 +10,11 @@
       "source": "bea",
       "url": "https://www.bea.gov/news/schedule",
       "forecast": "",
-      "previous": "",
+      "previous": "0.3%",
       "impact": null,
       "tentative": false,
-      "period": "11/2026"
+      "period": "11/2026",
+      "resultUrl": "https://fred.stlouisfed.org/series/PCEPI"
     },
     {
       "id": "corepce",
