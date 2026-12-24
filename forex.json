@@ -1,21 +1,7 @@
 {
-  "updatedAt": "2026-12-24T08:44:21Z",
+  "updatedAt": "2026-12-24T16:24:35Z",
   "missing": [],
   "events": [
-    {
-      "id": "claims",
-      "at": "2026-12-24T13:30:00Z",
-      "title": "Đơn xin trợ cấp thất nghiệp lần đầu",
-      "group": "Việc làm",
-      "source": "180",
-      "url": "https://fred.stlouisfed.org/release?rid=180",
-      "forecast": "",
-      "previous": "181K",
-      "impact": null,
-      "tentative": false,
-      "period": "19/12/2026",
-      "resultUrl": "https://fred.stlouisfed.org/series/ICSA"
-    },
     {
       "id": "claims",
       "at": "2026-12-31T13:30:00Z",
@@ -24,10 +10,11 @@
       "source": "180",
       "url": "https://fred.stlouisfed.org/release?rid=180",
       "forecast": "",
-      "previous": "",
+      "previous": "181K",
       "impact": null,
       "tentative": false,
-      "period": "26/12/2026"
+      "period": "26/12/2026",
+      "resultUrl": "https://fred.stlouisfed.org/series/ICSA"
     }
   ]
 }
