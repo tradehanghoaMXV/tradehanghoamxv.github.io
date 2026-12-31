@@ -1,19 +1,7 @@
 {
-  "updatedAt": "2026-12-30T18:42:07Z",
+  "updatedAt": "2026-12-31T00:01:31Z",
   "missing": [],
   "events": [
-    {
-      "id": "minutes",
-      "at": "2026-12-30T19:00:00Z",
-      "title": "Biên bản họp FOMC",
-      "group": "Fed",
-      "source": "ff",
-      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
-      "forecast": "",
-      "previous": "",
-      "impact": "High",
-      "tentative": false
-    },
     {
       "id": "claims",
       "at": "2027-01-07T13:30:00Z",
@@ -52,6 +40,32 @@
       "impact": null,
       "tentative": false,
       "period": "16/01/2027"
+    },
+    {
+      "id": "fed",
+      "at": "2027-01-27T19:00:00Z",
+      "title": "Lãi suất Fed · cận trên",
+      "group": "Fed",
+      "source": "fed",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "forecast": "",
+      "previous": "4.25%",
+      "impact": null,
+      "tentative": true,
+      "period": "",
+      "resultUrl": "https://fred.stlouisfed.org/series/DFEDTARU"
+    },
+    {
+      "id": "press",
+      "at": "2027-01-27T19:30:00Z",
+      "title": "Họp báo của Fed",
+      "group": "Fed",
+      "source": "fed",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "forecast": "",
+      "previous": "",
+      "impact": null,
+      "tentative": true
     }
   ]
 }
